@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite this work if you use the manuscript or the companion verification script."
+type: software
+title: "Half and Prevalent Full Ruelle Entropy for Surviving Mass on Finite-Volume Cusped Negatively Curved Manifolds"
+version: "1.0.0"
+date-released: "2026-12-28"
+authors:
+  - family-names: "Peng"
+    given-names: "Qian"
+    email: "qianpeng@student.unimelb.edu.au"
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+  - family-names: "Wu"
+    given-names: "Peiwei"
+    orcid: "https://orcid.org/0009-0008-3096-1669"
+repository-code: "https://github.com/zxcipo753/prevalent-full-ruelle-entropy-finite-volume-cusped-manifolds"
+license: "CC-BY-4.0"

@@ -1,0 +1,27 @@
+{
+  "title": "Half and Prevalent Full Ruelle Entropy for Surviving Mass on Finite-Volume Cusped Negatively Curved Manifolds",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "version": "1.0.0",
+  "publication_date": "2026-12-28",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    }
+  ],
+  "description": "For every admissible complete finite-volume cusped negatively curved manifold of dimension d ≥ 2, every vague semiclassical limit μ of mass m > 0 of normalized Laplace quasimodes with unit-energy residual o(h/log(1/h)) satisfies Dν/2 ≤ hν(G¹) ≤ Dν for ν = μ/m. Outside a single Borel Haar-null set of metrics, all these limits satisfy hν(G¹) = Dν > 0. Here Dν is the mean sum of positive Lyapunov exponents with multiplicity. There is no penalty proportional to 1 − m. The geometric hypotheses are bounded strictly negative sectional curvature, finitely many horoball cusps with compact horosphere quotients and virtually nilpotent stabilizers, and subexponential growth of each curvature derivative in cusp depth. Compactly supported perturbations, including conformal changes, witness prevalence. An excursion count and a Liouville volume estimate at the same height control winding in the thin part and pairs of rays invisible to compact perturbations. At residual width O(h/log(1/h)), a finite-area hyperbolic surface admits a quasimode sequence with a probability limit of zero entropy.",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "semiclassical measures",
+    "Kolmogorov–Sinai entropy",
+    "geodesic flow",
+    "escape of mass",
+    "negative curvature",
+    "prevalence"
+  ]
+}

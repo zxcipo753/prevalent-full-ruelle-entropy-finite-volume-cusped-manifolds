@@ -1,0 +1,1862 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,textwidth=6.15in,textheight=8.95in,centering]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hidelinks,bookmarksnumbered,pdfencoding=auto]{hyperref}
+\hypersetup{pdftitle={Half and Prevalent Full Ruelle Entropy for Surviving Mass on Finite-Volume Cusped Negatively Curved Manifolds},pdfauthor={Qian Peng and Peiwei Wu}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Op}{\operatorname{Op}_h}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Rm}{\operatorname{Rm}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Binf}{\|B\|_\infty}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+\setlength{\emergencystretch}{1.3em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\title{Half and Prevalent Full Ruelle Entropy for\\
+Surviving Mass on Finite-Volume Cusped\\
+Negatively Curved Manifolds}
+\author{Qian Peng\thanks{Corresponding author. Email: \texttt{qianpeng@student.unimelb.edu.au}} \and Peiwei Wu}
+\date{December 28, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For every admissible metric on a complete finite-volume cusped negatively
+curved manifold of dimension \(d\ge2\) and every vague semiclassical
+limit \(\mu\) of mass \(m>0\) of normalized \(o(h/\log(1/h))\)
+Laplace quasimodes at unit energy, \(D_\nu/2\le h_\nu(G^1)\le D_\nu\)
+for \(\nu=\mu/m\).
+On each such manifold there is a single Borel Haar-null set of metrics
+outside which every admissible metric satisfies \(h_\nu(G^1)=D_\nu>0\)
+simultaneously for all these limits.
+Here \(D_\nu\) is the mean sum of positive Lyapunov exponents.
+There is no penalty proportional to \(1-m\).
+We assume bounded sectional curvature, standard horoball ends with compact
+horosphere quotients and virtually nilpotent stabilizers, and subexponential
+growth of each curvature derivative in cusp depth.
+The perturbations witnessing prevalence have fixed compact spatial support
+and can be conformal. An excursion count and a Liouville volume estimate
+at the same height cancel the cost of winding in a cusp. The same estimates
+control pairs of geodesics invisible to the perturbations.
+On a finite-area hyperbolic surface, quasimodes of width
+\(O(h/\log(1/h))\) can have a probability limit of entropy zero.
+\end{abstract}
+
+\section{The surviving probability}
+
+A sequence of normalized quasimodes tested on compact sets can leave
+only a fraction of its mass visible. If the resulting
+measure has mass \(m\), what lower bound on entropy survives division by
+\(m\)? A loss proportional to \(1-m\) before that division could make the
+bound vacuous even in constant curvature. We keep the entire state in
+the propagation argument and localize only the observations.
+
+\subsection{Geometric and spectral assumptions}
+Let \(M\) be smooth, connected and without boundary, of dimension
+\(d=n+1\ge2\). Call a smooth metric \(g\) \emph{admissible} if it is complete,
+has finite volume and \(-b^2\le\sec_g<0\) for some finite \(b>0\), and satisfies
+the following end and regularity conditions.
+\begin{enumerate}
+\item The exterior of a compact core consists of finitely many standard
+horoball cusps. Each is the quotient of a horoball in the universal
+cover by a virtually nilpotent stabilizer acting freely, properly and
+cocompactly on each horosphere and preserving levels. The lifted interiors
+are disjoint.
+\item Write \(u\) for depth, the negative of a Busemann function up to a
+constant on each lifted cusp, zero on the core. For \(K_R=\{u\le R\}\)
+and every integer \(s\ge1\) assume
+\begin{equation}\label{jets}
+ L_s(R)=\log\bigl(2+\sup_{K_R}|\nabla^s\Rm_g|\bigr)=o(R)
+ \qquad (R\longrightarrow\infty).
+\end{equation}
+\end{enumerate}
+Real hyperbolic ends with an arbitrary smooth strictly negatively curved
+compact part are examples. For finite-volume pinched negative curvature the cusp description
+and Margulis lemma \cite{BGS} give the end hypotheses, and bounded
+curvature derivatives suffice for \eqref{jets}.
+We allow sectional curvature approaching zero. The quotient can have
+arbitrarily small injectivity radius.
+
+Use the nonpositive Laplacian. For any sequence \(h\downarrow0\) take
+complex vectors in its \(L^2\) domain with
+\begin{equation}\label{spec}
+ H_h=-h^2\Delta_g,\qquad \|u_h\|_2=1,\qquad
+ \|(H_h-1)u_h\|_2=o\bigl(h/\log(1/h)\bigr).
+\end{equation}
+This includes normalized square-integrable eigenfunctions of eigenvalue
+\(h^{-2}\) for \(-\Delta_g\). A vague semiclassical limit is a subsequential
+limit of \(\langle\Op(a)u_h,u_h\rangle\) for all \(a\in C_c^\infty(T^*M)\).
+It is an invariant subprobability on \(X=S_g^*M\), as recalled in
+Section~\ref{sec:interpolation}. Write \(G^t\) for unit-speed geodesic flow,
+\(\pi\) for the base projection and also write \(u(x)=u(\pi x)\) on \(X\).
+Set
+\[
+ m=\mu(X)>0,\qquad \nu=m^{-1}\mu,\qquad
+ D_\nu=\int_X\sum_{\lambda_i(x)>0}\lambda_i(x)\dd\nu(x),
+\]
+where exponents of \(G^1\) are repeated with multiplicity. All logarithms
+are natural. The normalization includes all visits of the limit to the cusps.
+
+\subsection{The entropy bounds}
+Fix the product ends of one admissible reference \(g_*\) on \(M\).
+Denote its truncated sets by \(K_R^*\). In
+\(\cW=C^\infty(M;\operatorname{Sym}^2 T^*M)\) use the compact-open smooth
+topology. A Borel subset is Haar-null if a compactly supported probability
+assigns measure zero to each of its translates \cite{HSY}.
+
+\begin{theorem}\label{main}
+For every admissible metric on a complete finite-volume cusped negatively
+curved manifold of dimension \(d\ge2\) and every vague semiclassical
+limit \(\mu\) of mass \(m>0\) of normalized \(o(h/\log(1/h))\)
+Laplace quasimodes at unit energy as in \eqref{spec},
+\begin{equation}\label{half}
+                 \tfrac12 D_\nu\le h_\nu(G^1)\le D_\nu .
+\end{equation}
+On each such manifold there is a single Borel Haar-null set of metrics
+\(\cE\subset\cW\) outside which every admissible metric satisfies
+\begin{equation}\label{full}
+                  h_\nu(G^1)=D_\nu>0
+\end{equation}
+simultaneously for all these limits. There is a compactly supported probability law of smooth real functions
+\(f\) supported spatially in \(K_3^*\) such that, with \(F=f g_*\),
+\begin{equation}\label{law}
+ \Prob\{v+cF\in\cE\}=\Prob\{e^{2cf}g_0\in\cE\}=0
+\end{equation}
+for every \(v\in\cW\), every smooth positive metric \(g_0\) and every \(c>0\).
+The actual cusps need only be neighborhoods of the corresponding ends.
+Both entropy assertions hold for \(\mu\) with
+\(h_{\rm KS}(\mu)=m h_\nu(G^1)\) and \(D_\mu=mD_\nu\), with no loss in \(1-m\).
+\end{theorem}
+
+The translate and scale in \eqref{law} are fixed before sampling.
+Admissibility remains a hypothesis on the resulting metric.
+In the space \(\mathcal V\) of tensors supported in \(K_3^*\), restrict
+to the open set \(\mathcal G\) where \(g_*+v\) is positive and strictly
+negatively curved. The Borel set
+\(E=\{v\in\mathcal G:g_*+v\in\cE\}\) satisfies
+\(\Prob\{v_0+cF\in E\}=0\) for every \(v_0\in\mathcal V\) and \(c>0\).
+We justify preservation of deep horoballs below. The theorem requires
+neither tightness nor ergodicity. It gives no componentwise assertion,
+no uniqueness statement for the surviving law and no full-entropy
+conclusion at a prescribed exceptional metric.
+
+\subsection{Relation to earlier work}
+On closed manifolds with Anosov geodesic flow, Anantharaman \cite{An}
+proved positivity of entropy for quantum limits. Following the quantitative
+estimate of Anantharaman and Nonnenmacher \cite{AN}, Anantharaman,
+Koch and Nonnenmacher \cite[Theorem~2.1]{AKN} obtained
+\(D_\nu-n\lambda_{\max}/2\), where \(\lambda_{\max}\) is the maximal
+uniform expansion rate. They proposed \(D_\nu/2\) in \cite[(2.6)]{AKN}.
+Rivi\`ere proved the half bound on closed Anosov surfaces and on closed
+nonpositively curved surfaces \cite{Ri,RiNP}. Our closed-manifold
+papers \cite{PW1,PW2} supply the motivation for the ordered product
+and the comparison of fixed-endpoint phases. All long-time estimates used below are proved here.
+
+For classical geodesic flows, Riquelme and Velozo \cite[Theorem~1.1]{RV}
+consider geometrically finite manifolds of pinched negative curvature
+with bounded curvature derivatives. For invariant probabilities
+converging vaguely to a measure of mass \(m>0\) and normalization
+\(\nu\), their upper bound on the limiting superior of the entropies is
+\(m h_\nu(G^1)+(1-m)\delta_P\), with \(\delta_P\) the maximal
+parabolic critical exponent. Here the approximating
+objects are quantum states. The needed lower bound concerns the
+normalization of their vague limit. A second difficulty is that compact
+changes of the metric can leave exponentially many winding paths
+indistinguishable.
+
+Section~\ref{sec:geometry} identifies the expansion and gives the upper
+bound directly. Section~\ref{sec:excursions} shows why a half Jacobian
+suffices on an excursion. Sections~\ref{sec:interpolation}
+and~\ref{sec:kernel} reduce a compact expectation to a kernel estimate
+at arbitrary fixed multiples of logarithmic time.
+Sections~\ref{sec:prob} and~\ref{sec:degree} treat the second moment
+and the multiplicity of nearby traces. For \eqref{half} one can pass
+directly from the kernel estimate to Section~\ref{sec:positive}, using
+\(q=1\). Section~\ref{sec:coding} converts both estimates to entropy.
+The final sections give a necessary condition for a deficit at a fixed
+metric and examples testing the hypotheses.
+
+\section{Expansion and tubes on the universal cover}\label{sec:geometry}
+
+Identify unit vectors and unit covectors by the metric. Work on the
+Hadamard cover \(\widetilde M\) with deck group \(\Gamma\). We use
+the Sasaki metric on the unit bundle and unnormalized Liouville volume.
+Comparison, polar coordinates and horospheres are used in the conventions
+of \cite{BGS,Pat}. Constants may depend on the metric. In estimates for
+metric variations they can be taken uniform on compact families of
+compact changes with common tails and strict negative curvature. In
+particular, on fixed compact subsets downstairs there is a common positive
+injectivity radius.
+
+\subsection{Spheres based in the past}
+For a pole \(z\) put \(r=d_g(z,p)\), \(Y=\nabla r\), \(S=\nabla^2r\).
+In a parallel normal frame on the radial geodesic let
+\[
+ A''+\cR A=0,\qquad A(0)=0,\quad A'(0)=I,\qquad
+ \cR V=\Rm(V,Y)Y .
+\]
+Then \(S Y=0\) and
+\(s^{-1}I\le S_\perp(s)=A'(s)A(s)^{-1}\le b\coth(bs)I\).
+Denote the unit direction at arclength \(s\) by \(x_s\).
+
+\begin{lemma}\label{expansion}
+Spheres based at distance \(s\) in the past have a continuous limiting
+normal slope \(U\), with \(0<U\le bI\) and
+\(0\le S_\perp(s)-U(x_s)\le C I/s\) for \(s\ge1\).
+Writing
+\[
+ J=\tr U,\qquad j_t(x)=\int_0^t J(G^v x)\dd v ,
+\]
+we have, for every flow-invariant probability,
+\begin{equation}\label{intJ}
+ D_\nu=\int_X j_1\dd\nu=\int_X J\dd\nu>0 .
+\end{equation}
+For \(0<s_0\le s\), and in the second inequality for \(s\ge1\),
+\begin{equation}\label{polar}
+ \frac{\det A(s_0)}{\det A(s)}
+ \le e^{-j_{s-s_0}(x_{s_0})},\qquad
+ \det A(s)\le C(1+s)^C e^{j_s(x_0)} .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Moving the pole backwards decreases the index-form minimum with fixed
+terminal value, since an admissible field can be extended by zero.
+For two spheres along the same ray the slope difference satisfies
+\(D'=-S_1D-DS_2\). Start one unit past the younger pole. The initial
+difference is bounded, the younger left propagator contracts by at least
+the factor \(1/s\), and the right propagator has norm at most one.
+This gives the uniform limit, its continuity by fixed-time approximation,
+and the asserted rate. The Riccati equation passes to the limit along
+each orbit. On a short preceding interval the curvature has a strictly
+negative upper bound. Comparison there with the solution starting at
+zero slope gives strict positivity at its right endpoint.
+Integrating \((\log\det A)'=\tr S_\perp\) gives \eqref{polar}, using
+comparison at distance one for the second estimate.
+
+The invariant graph of \(U\) has base Jacobi map \(B'=UB\), \(B(0)=I\),
+of determinant \(e^{j_t}\) and conorm at least one for \(t\ge0\).
+The graph obtained by reversal has negative slope and forward base norm
+at most one. Graph norms are uniformly equivalent to base norms.
+The slopes have opposite signs, so the graphs are transverse in the
+contact distribution. Together with the flow line they span the tangent
+space at each point.
+Jacobi comparison bounds both time-one derivative norms, so the
+multiplicative ergodic theorem applies to the whole cocycle and its
+restrictions. At a recurrent regular point the projections onto the
+three summands are bounded along a sequence of integer returns by
+continuity and transversality there. Thus the exponent of a sum of
+components is the largest of their exponents, by taking this return
+subsequence for the lower bound and the triangle inequality for the
+upper bound. The dimensions of the resulting filtrations give the
+multiplicities, even without uniform transversality. All positive
+exponents occur in the first graph and its remaining exponents are zero.
+Integrating its log determinant per unit time gives \eqref{intJ} by
+bounded convergence and invariance.
+\end{proof}
+
+\subsection{Differentiation with fixed endpoints}
+
+The estimates below avoid differentiating a long forward orbit with
+free initial direction. The terminal point is fixed when the metric
+varies. To keep track of \eqref{jets}, let
+\[
+ P_s(D)=2+D+\max_{0\le i\le s}\sup_{K_D}|\nabla^i\Rm_g|.
+\]
+For fixed \(s\), every fixed power of \(P_s(D)\) is \(\exp(o(D))\).
+In arguments on rays from a compact set one can equally well use
+distance balls about a fixed origin, since \(|d_g(o,p)-u(p)|\le C_o\).
+Indeed depth is 1-Lipschitz and a normal path to the compact boundary
+has length equal to depth.
+
+\begin{lemma}\label{derivatives}
+Consider rays of length at most \(l+2\) starting at depth at most \(H\).
+Away from a fixed small ball at the pole, all fixed positive spatial
+derivatives in the output of \(r\) and \(\log\det A\) are bounded by
+\(C P_s(H+l+C)^C\) for suitable \(s,C\). The bound for the first
+derivative of \(\log\det A\) also holds at the input. For \(r\) it holds
+for mixed spatial and positive metric parameter derivatives, including
+spatial order zero, for smooth compact changes with bounded parameter
+jets. First variations are bounded linearly in finitely many seminorms
+of the perturbation.
+\end{lemma}
+
+\begin{proof}
+Short normal charts upstairs have uniform radius and uniformly equivalent
+metric norms. For any prescribed jet order their coefficient bounds are
+polynomial in finitely many curvature seminorms on a slightly larger ball.
+Indeed, differentiate the geodesic equation covariantly in its initial
+data. The first field is Jacobi. At each further order commuting the
+variation derivatives through the two time derivatives yields the same
+Jacobi operator on the highest field, with a sum of products of lower
+fields, their first time derivatives and curvature derivatives as source.
+Parallel frames obey the corresponding first-order equations, obtained
+by commuting a variation past parallel transport. The homogeneous
+propagators are bounded on a fixed short interval by the curvature
+bound. Induction and integration give the polynomial bounds.
+The inverse exponential differential is bounded by nonpositive curvature,
+so repeated inverse differentiation gives the same conclusion for
+inverse maps on a short annulus. Varying the connection adds derivatives
+of the metric variation, with one such factor at first order.
+
+For a covariant \(k\)-tensor let \(S[k]\) insert \(S\), viewed as an
+endomorphism, in each slot in turn and sum. The homogeneous propagator
+of \(\nabla_Y+S[k]\) is contractive. Commuting \(k\ge1\) derivatives
+through \(\nabla_Y S=-S^2-\cR_Y\) gives
+\[
+          (\nabla_Y+S[k+2])\nabla^k S=F_k .
+\]
+The two outer slots come from the differentiated square. Each derivative
+on the transport direction contributes one more slot. Curvature
+commutators contain lower derivatives of \(S\), and derivatives of \(Y\)
+in \(\cR_Y\) use at most \(\nabla^{k-1}S\). Thus \(F_k\) is polynomial
+in lower derivatives and curvature jets. Integrate from the short annulus.
+Each induction step costs at most a factor \(1+l\) times a polynomial
+in previously bounded quantities.
+
+For \(Yf=F\) the same commutation gives
+\((\nabla_Y+S[k])\nabla^k f=\nabla^k F\) plus lower-order terms.
+Use this first with \(Y\log\det A=\Delta r\). The constant Wronskian
+of Jacobi tensors vanishing at opposite ends identifies the two endpoint
+matrices by transposition in reversed parallel frames. This proves polar
+reciprocity and the input estimate.
+For the metric estimates differentiate \(g^{ij}r_i r_j=1\) in fixed
+coordinates. The only highest parameter term is \(2Y\partial_v^\alpha r\).
+Induct first on parameter order, allowing any fixed spatial order at
+lower parameter orders, then on spatial order. In particular for a
+unit-speed joining geodesic \(c\) the first variation is
+\begin{equation}\label{first}
+           \dot r=\tfrac12\int_0^r\dot g(\dot c,\dot c)\dd s .
+\end{equation}
+Every inhomogeneous term at first order contains the variation linearly.
+\end{proof}
+
+\begin{lemma}[Tubes of initial directions]\label{tube}
+For a segment of length \(l\ge2\) starting at depth \(\le H\) in
+direction \(x\), there is a set of initial unit vectors upstairs of volume
+at least
+\begin{equation}\label{tubebound}
+              C^{-1}P_s(H+l+C)^{-C} e^{-j_l(x)}
+\end{equation}
+whose rays follow the segment to any prescribed fixed small accuracy
+in position and direction at all times up to \(l\).
+\end{lemma}
+\begin{proof}
+Move each endpoint in a ball of radius \(\delta\), the smaller of a
+sufficiently small constant and the reciprocal of four times one plus
+the uniform gradient bound of Lemma~\ref{derivatives} on the enlarged
+region. The log polar determinant changes by at most one. Both balls
+have volume at least \(c\delta^d\) by comparison. At each new start,
+integrate in the other ball using
+\(\dd p=\det A(t)\dd t\dd\theta\). The range of \(t\) has bounded length.
+Equation~\eqref{polar} therefore gives \eqref{tubebound}.
+Convexity of distance at equal fractions and the length error
+\(\le2\delta\) give \(O(\delta)\) positional error at equal arclength,
+extending shorter segments. On a short chord of fixed length a Jacobi
+field has norm bounded by the larger endpoint norm by convexity. In a
+parallel frame the equation then bounds its second derivative and,
+by integration using both endpoints, its first derivative. Reading
+such a chord forwards or backwards gives \(O(\delta)\) directional error.
+\end{proof}
+
+\subsection{The upper entropy inequality}
+
+We prove the upper bound in \eqref{half} directly to account for
+the lack of compactness in Ruelle's inequality \cite{Ru}. Fix a compact
+set of initial vectors of probability at least \(1-\eps\) and choose
+lifts in a bounded set. Among its points with \(j_N\le aN\), a set
+separated by \(r_0>0\) at integer times \(0,\ldots,N-1\) has size at most
+\(\exp(aN+o(N))\). The tubes of Lemma~\ref{tube} of accuracy below
+\(r_0/3\) are disjoint upstairs and start in bounded volume.
+A maximal such set covers at scale \(r_0\).
+
+For a finite Borel partition \(\cP\) with null boundaries, record
+membership in the compact set, then there a bin of width \(\eps\)
+for \(j_N/N\in[0,nb]\) and a covering center using the bin's upper
+endpoint. By the entropy chain rule the cost is at most
+\(\int j_N\dd\nu+N\eps+o(N)\). Off the set pay in expectation at most
+\(N\eps\log|\cP|\) for the whole name. On the set a mismatch with
+the center requires a visit within \(2r_0\) of the boundaries. Let
+\(\theta\) be the probability of this neighborhood. The vector of
+mismatches, extended by zero off the set, costs at most \(N H_2(\theta)\)
+for small \(\theta\), by invariance, subadditivity and monotonicity of
+binary entropy up to \(1/2\). Corrections cost at most
+\(N\theta\log|\cP|\). Divide by \(N\), take \(N\to\infty\), then
+\(r_0,\eps\to0\). This bounds the entropy rate by \(\int J\dd\nu\).
+Finite unions of balls of null boundary approximate measurable sets
+in measure by regularity. Disjointifying gives approximating partitions
+with both conditional entropies tending to zero, which bounds the
+difference of their entropy rates \cite{Wal}. Taking the supremum
+proves the upper bound.
+
+\section{Winding in a cusp}\label{sec:excursions}
+
+\subsection{The borderline sum}
+In a real hyperbolic torus cusp with lattice \(\Z^n\), the chord in
+upper half-space from \((0,1)\) to \((p,1)\), \(p\ne0\), has length
+\(l_p\), maximum Euclidean height \(Y_p\) and expansion given by
+\[
+ \sinh(l_p/2)=|p|/2,\qquad Y_p^2=1+|p|^2/4,\qquad j_{l_p}=nl_p .
+\]
+The first two formulas follow from the hyperbolic distance formula
+and the orthogonal semicircle. For integral \(M_0\ge1\) the shell
+\(M_0\le |p|_\infty<2M_0\) contains
+\((4M_0-1)^n-(2M_0-1)^n\) lattice points. Thus
+\(l_p=2\log M_0+O_n(1)\), \(Y_p\asymp_n M_0\), and
+\begin{equation}\label{shell}
+ \sum_{\rm shell}e^{-j_{l_p}/2}\asymp_n1,\qquad
+ \sum_{\rm shell}e^{-j_{l_p}}\asymp_n M_0^{-n}.
+\end{equation}
+A fixed higher starting level divides the displacement by that level.
+Above the perturbation support all these chords are invisible to the
+metric changes. Their number in a fixed relative speed band at time
+\(2\log M_0\) grows exponentially, while their half weights have bounded
+sum. This is the distinction needed twice in the proof.
+
+\subsection{Counting on a horosphere}
+Truncate an actual cusp at any fixed level and reset its depth to zero.
+Write \(H_s\) for the lifted level, \(P\) for its stabilizer and
+\(V_s=\vol(H_s/P)\). Inward normal translation over distance \(t\)
+has tangential singular values in \([e^{-bt},1]\), by reversed sphere
+comparison and the limiting slope in Lemma~\ref{expansion}.
+The area of a portion of \(H_s\) in an ambient ball of fixed radius
+is uniformly bounded. Flow that portion inward for one unit and use
+the lower normal Jacobian bound and the upper volume of the enlarged
+ball. We also have uniform ambient packing at any fixed separation
+by the two volume comparisons. Translate a bounded measurable
+fundamental tile \(F_0\) along the normals to \(F_s\).
+Its intrinsic diameter is bounded by a fixed \(D\), its area is \(V_s\),
+and translates tile the level up to the usual boundary convention.
+
+\begin{lemma}\label{count}
+For \(o_s\in F_s\) and \(L\ge0\), the intrinsic distance satisfies
+\begin{equation}\label{orbit}
+ \#\{p\in P:d_{H_s}(o_s,p o_s)\le L\}
+             \le C(1+L)^C/V_s
+\end{equation}
+with constants independent of \(s\).
+\end{lemma}
+\begin{proof}
+Put \(D_0=2D+2\) and let \(S_s\) be the movers of distance at most
+\(D_0\). Their tiles fit in a bounded ball, so \(|S_s|\le C/V_s\).
+Choose a maximal intrinsically \(D_0\)-separated subset of
+\(S_s^2o_s\) with representatives \(A_s\). It is ambiently separated
+at a uniform positive scale. Indeed, a joining ambient chord of length
+\(t\) lies in the horoball, and projecting it out to the level gives
+length at most \(te^{bt}\). Packing therefore gives \(|A_s|\le C\),
+and maximality gives \(S_s^2\subset A_s S_s\).
+
+Subdivide an almost minimizing path into unit pieces and round each
+vertex to an orbit point within \(D\), keeping the endpoints. The mover
+lies in \(S_s^{\lceil L\rceil+2}\subset A_s^{\lceil L\rceil+1}S_s\).
+For uniformity in the choice of generators, pass to a fixed finite-index
+normal nilpotent subgroup. In the finite quotient choose representatives
+for the reachable cosets. Reading a word, replace each letter \(a\)
+between representatives \(t,t'\) by \(tat'^{-1}\) in the subgroup,
+leaving a final representative. There are boundedly many new letters,
+independently of the elements in \(A_s\). The subgroup they generate
+is a quotient of a free nilpotent group of bounded rank and class.
+Polynomial growth in its standard generators \cite{Bass} gives
+\(|A_s^k|\le C(1+k)^C\), as required.
+\end{proof}
+
+\subsection{The sum over terminal lifts}
+
+\begin{proposition}\label{exc}
+Fix a lifted starting ball and translates of a second lifted ball,
+both of bounded radius. Consider geodesic segments inside one lifted
+cusp with endpoints in these balls at depths in \([0,H]\), length
+\(t\in[l,l+1]\) and initial direction \(x\). Sum over terminal
+translates, with empty supremum interpreted as zero. For \(0<\sigma<1\),
+\begin{equation}\label{excest}
+            \sum_{\rm translates}\sup e^{-j_t(x)/2}
+                  \le C_\sigma e^{CH+\sigma l},
+\end{equation}
+where \(C\) is independent of \(\sigma,H,l\). With bounded curvature
+derivatives the bound is \(Ce^{CH}(1+l)^C\). Both estimates hold
+also for \(0\le t\le l+1\) and for a terminal point.
+\end{proposition}
+\begin{proof}
+Use the cells swept out by one tile between consecutive integer levels,
+indexed by a height and a group element. A bounded ball meets at most
+\(Ce^{CH}\) relevant cells even allowing all lifted ends. The feet of
+their tiles at level zero come from finitely many separated deck
+orbits, within \(H+O(1)\) of the ball, and there are \(O(1+H)\)
+levels. Conversely a given cell meets at most \(Ce^{CH}\) terminal
+translates. Its diameter is bounded, and the projected terminal center,
+if relevant, can be joined to a fixed compact base point by a path of
+length \(H+O(1)\). Lifting this same path from each center gives distinct
+points of a separated orbit. Both counts now follow by exponential
+upper volume growth and lower small-ball volumes upstairs.
+
+It suffices to fix the two integer endpoint depths and the starting
+cell in one horoball. Translate its tile to the identity. Group the
+segments by the ceiling \(a\) of their greatest depth. There are
+\(O(1+H+l)\) choices. In each group choose, for every possible terminal
+cell \(p\), a segment with weight at least half the supremum, and
+write \(j(p)\) for its integrated expansion. Inward projection of the
+segment to \(H_a\) kills the normal direction and contracts tangential
+directions. The projected path joins \(F_a\) to \(pF_a\) and has
+length at most \(l+1\). Hence
+\begin{equation}\label{liftcount}
+              \#\{p\}\le C(1+l)^C/V_a .
+\end{equation}
+For the very same group we claim
+\begin{equation}\label{squarecount}
+           \sum_p e^{-j(p)}
+              \le C e^{CH}P_s(H+l+C)^C V_a .
+\end{equation}
+
+Assume \(l\ge2\). Use the tubes of Lemma~\ref{tube} around the chosen
+segments. A vector upstairs belongs to at most \(Ce^{CH}\) tubes,
+since their terminal cells meet a bounded ball about its time-\(l\)
+point. Projecting the initial region downstairs has multiplicity at
+most \(Ce^{CH}\) as well. Indeed all its lifts in question start
+in a fixed enlargement of the starting cell, and the path to a compact
+base point used above applies to each common projected point.
+Every projected tube vector reaches the band of depths \(a\pm C\)
+in the given cusp at some integer time between zero and \(l+2\),
+by rounding the time of maximal depth. For large \(a\) this band has
+Liouville volume at most \(CV_a\) by the normal Jacobian bounds.
+For bounded \(a\) use the whole finite volume and the positive lower
+bound for \(V_a\) in that range. Invariance bounds the union downstairs
+by \(C(1+l)V_a\). Using both multiplicities and the lower tube volumes
+proves \eqref{squarecount}.
+
+Cauchy--Schwarz on \eqref{liftcount} and \eqref{squarecount} cancels
+the area. For \(l<2\) bounded-ball counting alone suffices.
+Restore the initial and final multiplicities and sum the height bins.
+For bounded curvature jets all remaining factors apart from \(Ce^{CH}\)
+are polynomial in \(1+H+l\). Under \eqref{jets} their logarithms are
+\(o(H+l)\). This remains true on summing over integer lengths up to
+\(l+1\), using the largest bound. Dominate these factors by
+\(C_\sigma e^{\sigma(H+l)}\) and absorb the height exponent into \(C\).
+\end{proof}
+
+\subsection{Reference collars and actual cusps}\label{sec:collars}
+
+First suppose only the compact part of \(g_*\) has changed.
+A sufficiently deep lifted end remains convex. It is complete and
+locally convex in the new Hadamard cover, so intrinsic minimizing
+segments are ambient geodesics. Its vertical rays remain asymptotic.
+The Busemann function of their common endpoint has gradient opposite
+to the vertical unit field there, hence gives the old levels.
+To see that these are full horoballs, join an exterior point to a
+point of depth \(s\) up a fixed vertical ray, measuring from the new
+boundary. The length after first entry is at least \(s\), so entry
+times are bounded by the distance to the foot of that ray. Passing
+to the asymptotic ray gives a boundary crossing, and the Busemann
+value strictly separates the exterior from the interior.
+
+For an arbitrary admissible \(g\), truncate its actual cusps deeply
+enough to lie inside the reference components outside \(K_1^*\), and
+use these new actual depths henceforth. Let \(U_0\) be one such
+reference component and \(U_1\subset U_0\) the actual cusp. A still
+deeper reference tail lies in \(U_1\) and is homotopy equivalent by
+inclusion to \(U_0\). Thus \(\pi_1(U_1)\to\pi_1(U_0)\) is onto.
+Every lifted component over \(U_0\) consequently contains exactly one
+lifted component over \(U_1\). Indeed a connecting path between lifts
+can be replaced, up to its endpoints, by a path over \(U_1\) by
+representing the intervening loop there. The same description holds
+on adjoining the reference boundary.
+
+\begin{lemma}\label{collar}
+For segments in one closed reference end outside the interior of
+\(K_1^*\), with endpoints in fixed compact sets, \eqref{excest} holds
+with a fixed height cost. For each fixed \(R>0\) the length spent
+at actual depth \(u\le R\) is bounded by a constant \(C_R\).
+\end{lemma}
+\begin{proof}
+Both lifted endpoints are within bounded distance of the same actual
+horoball by lifting bounded paths in the reference end. Extend its
+signed inward height \(v\) to the cover by the Busemann function.
+Concavity gives \(v\ge-C\) along the segment. The slab
+\(-C\le v\le R\) is compact modulo the stabilizer by normal translation
+from its boundary horosphere. Its transverse Hessian is bounded
+above by \(-c_R I\) with \(c_R>0\), by strict positivity of the reversed
+slope. Where \(|v'|\ge1/2\), the slab time is bounded by twice its
+width on each of at most two monotone legs. On the remainder
+\(v''\le-3c_R/4\) and \(v'\) is nonincreasing, giving the other time
+bound. The intersection with the horoball is one interval. Dropping
+the two bounded end pieces can only increase the weight. Enlarge
+the endpoint balls by their length bound and apply
+Proposition~\ref{exc} for all possible intersection lengths.
+With empty intersection use compact packing at bounded length.
+\end{proof}
+
+\section{Compact observations of an uncut state}\label{sec:interpolation}
+
+We use fixed-chart semiclassical calculus \cite{HorI,HorIV,Zw}.
+Quantize on half-densities with Weyl quantization in a locally finite
+atlas, a smooth square partition of unity with one factor on each
+side, symmetric near-diagonal kernel cutoffs, and conjugation by metric
+volume. Only finitely many charts enter a compact test. Sharp G{\aa}rding
+gives positivity in the limit and bounds the limit on each compact
+cutoff between zero and one by one. Exhaustion gives mass at most one.
+For a compact symbol off the shell, division on the right by \(H_h-1\)
+microlocally leaves an \(O(h)\) operator error. Thus \eqref{spec} puts
+the measure on \(X\). The commutator expectation with a compact test is
+\(o(h)\) by \eqref{spec}. Its principal symbol gives infinitesimal
+invariance for \((|\xi|^2-1)/2\), hence flow invariance since bounded-time
+pullbacks of compact tests are compact.
+
+Put \(\lambda=h^{-1}\), \(j=\lfloor\log\lambda\rfloor\) and
+\[
+ U_h(t)=\exp[-\ii t(H_h-1)/(2h)],\quad
+ E_h=\one_{\{|H_h-1|\le h^{1/2}\}},\quad
+ v_h=E_hu_h/\|E_hu_h\|.
+\]
+The spectral theorem gives \(\|v_h-u_h\|=o(1)\), and, for every fixed
+\(K\), by \(|e^{\ii s}-1|\le|s|\),
+\begin{equation}\label{almost}
+ \sup_{|t|\le K\log\lambda}\|(U_h(t)-I)v_h\|_2=o(1).
+\end{equation}
+This spectral restriction leaves the vector spatially uncut.
+
+Fix a real \(B\in C_c^\infty(T^*M)\), a positive integer \(T\), and put
+\[
+ A_\zeta=\Op(e^{\zeta B}-1),\quad Q_\zeta=I+A_\zeta,\quad
+ U=U_h(T),\qquad V_\zeta=U Q_\zeta .
+\]
+Here \(U\) denotes a unitary operator when used in a product.
+Take a compact smooth spatial cutoff \(\Pi\) equal to one on the kernel
+input supports of all \(A_\zeta\), so \(A_\zeta=A_\zeta\Pi\).
+For \(0\le x\le1\), \(|y|\le j\),
+\begin{equation}\label{onejump}
+       \|Q_{x+\ii y}\|\le e^{x\Binf}+Ch(1+j)^C .
+\end{equation}
+Indeed the principal symbol of the adjoint product is \(e^{2xB}\),
+a compact perturbation of one. Composition and sharp G{\aa}rding use
+only finitely many seminorms, polynomial in \(1+|y|\).
+The operator norm also has a polynomial bound in \(1+|y|\) on the
+whole strip.
+
+\subsection{A compact input for propagation}
+Fix \(0<w<1/8\) and a smooth cutoff \(\chi\) supported on
+\(|\rho-1|\le w\), equal to one near \(1\).
+Let \(\chi_0\) be a smooth compact spatial cutoff equal to one on a
+neighborhood of the base support of \(B\). For local lifts of \(z,p\)
+define the kernel relative to metric volume
+\begin{equation}\label{short}
+ \begin{aligned}
+ \phi(t,p;z)&=\frac{r(z,p)^2}{2t}+\frac t2,\\
+ T_h(p,z)&=h^{-d/2}\chi_0(z)\sum_{\gamma\in\Gamma}
+ e^{\ii\lambda\phi(t_0,\gamma p;z)}
+              \chi\bigl(r(z,\gamma p)/t_0\bigr).
+ \end{aligned}
+\end{equation}
+Choose \(0<t_0<1\) small compared with the compact injectivity scale
+and cutoff margin. The mixed phase Hessian is nonsingular by the short
+inverse exponential map. The canonical graph is time-\(t_0\) geodesic
+propagation for the quadratic Hamiltonian. Thus \(T_h\) is bounded on
+\(L^2\), and \(T_hT_h^*\) is elliptic near unit covectors over the base
+support of \(B\), since their short backward rays meet the region of
+unit cutoffs.
+
+\begin{lemma}\label{factor}
+For every \(p_0>0\), uniformly for \(\zeta=1+\ii y,\ |y|\le j\),
+\begin{equation}\label{factorize}
+ A_\zeta E_h=T_h F_{\zeta,h} E_h+O_{L^2\to L^2}(h^{p_0}),
+ \qquad \|F_{\zeta,h}\|\le C(1+j)^C .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Choose a compact microlocal right parametrix \(D_h\) for \(T_hT_h^*\)
+on the stated elliptic region and put \(F_{\zeta,h}=T_h^*D_h A_\zeta\).
+To arbitrary finite order the residual
+\((I-T_hT_h^*D_h)A_\zeta\) has compact symbol away from unit energy.
+For each fixed integer \(a\) it factors there on the right by
+\((H_h-1)^a\). Divide its principal symbol by
+\((|\xi|^2-1)^a\), compose, and repeat the same division on each
+successive remainder, keeping supports off the shell. The differential
+operator on the right permits this construction with compact kernels
+and bounded remainders of any prescribed power of \(h\), up to
+polynomials in \(1+j\). On \(E_h\) the factor costs at most \(h^{a/2}\).
+Choosing \(a>2p_0\) and sufficiently many terms proves \eqref{factorize}.
+Only the spectral norm estimate on \(E_h\) was used in the ends.
+\end{proof}
+
+\subsection{The first and last observations}
+
+For a positive integer \(K\) put \(N=\lfloor Kj/T\rfloor\).
+Below \(o_K(j)/j\to0\) for fixed \(K\) and other fixed test data,
+uniformly over the indicated ranges of \(k,\lambda,y\).
+
+\begin{proposition}\label{strip}
+Suppose that for \(0\le k\le N\), \(\zeta=1+\ii y,\ |y|\le j\),
+\begin{equation}\label{opgoal}
+       \|\Pi V_\zeta^k U T_h\|
+           \le \exp\{C_*j+kT\eta+o_K(j)\}
+\end{equation}
+with \(\eta,C_*\ge0\). At this \(K\),
+\(\int B\dd\mu\le T(\eta+C_*/K)\). If the bound holds for every fixed
+\(K\) with the same \(\eta,C_*\), then
+\begin{equation}\label{observation}
+                         \int B\dd\mu\le T\eta .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Index the factors starting on the right. Sorting the expansion by the
+first and last occurrence of \(A_\zeta\) gives the exact identity
+\begin{equation}\label{firstlast}
+ \begin{aligned}
+ V_\zeta^N={}&U^N+\sum_{i=0}^{N-1}U^{N-i}A_\zeta U^i\\
+ &+\sum_{0\le i<l<N}U^{N-l}A_\zeta
+               V_\zeta^{l-i-1}U A_\zeta U^i .
+ \end{aligned}
+\end{equation}
+Multiply by \(E_h\) on the right and commute it through \(U^i\).
+Use \eqref{factorize} on the rightmost observation in the double sum,
+choosing \(p_0\) large at fixed \(K\) to absorb even
+\eqref{onejump} raised to \(N\). On the left use \(A_\zeta=A_\zeta\Pi\).
+The unobserved factors are unitary. Absorbing polynomial factors,
+\eqref{opgoal} now holds for \(\|V_\zeta^N E_h\|\) with \(k=N\).
+
+Take the inner product linear in the first argument and set
+\[
+              f_h(\zeta)=e^{\zeta^2}\langle V_\zeta^N v_h,v_h\rangle .
+\]
+The left boundary supremum is at most \(1+o(1)\) by \eqref{onejump}.
+The right boundary supremum is at most
+\(\exp(C_*j+NT\eta+o_K(j))\). Indeed on \(|y|>j\) the Gaussian
+exponent \(-y^2\) dominates \(O_K(j\log(2+|y|))\) on the whole strip.
+The function is bounded there for each \(h\) and analytic in the interior.
+Three lines at \(s/N\), \(0<s\le1\), gives
+\[
+            \limsup |f_h(s/N)|\le e^{sT(\eta+C_*/K)}.
+\]
+At zero, \eqref{almost} gives \(f_h(0)\to1\). Differentiation inserts
+\(\Op(B)\) once at each place. Applying \eqref{almost} to both outer
+factors gives \(f_h'(0)/N\to\int B\dd\mu\).
+On \(0\le x\le1/N\), \(\|Q_x\|\le1+Cx\) and its first two derivatives
+are bounded, so \(|f_h''(x)|\le CN^2\).
+Taylor's inequality for the real part gives
+\(1+s\int B\dd\mu-Cs^2\le e^{sT(\eta+C_*/K)}\).
+Take \(s\downarrow0\), then \(K\to\infty\) when available. Escaped mass
+contributes to the value one at zero. The derivative sees just the
+compact observation against \(\mu\).
+\end{proof}
+
+\section{The kernel at logarithmic times}\label{sec:kernel}
+
+Fix \(K,T,B,w,t_0,\Pi,\chi_0\) as above. The factor \(U\) before the
+first \(Q_\zeta\) in \eqref{opgoal} gives the times
+\[
+ t_1=t_0+T,\qquad t_i=t_1+(i-1)T\quad(1\le i\le k),\qquad
+ \tau=t_1+kT .
+\]
+For each lifted pair \(z,\gamma p\) put \(\rho=r(z,\gamma p)/\tau\).
+Let \(c\) be the unit-speed joining ray and \(x_s\) its projected unit
+covector at arclength \(s\). Multiplication by \(\rho\) scales the fiber.
+Along this ray define the positive transport factor and the total score
+by
+\begin{equation}\label{waveweight}
+ \begin{aligned}
+ W(t,c(\rho t))^2&=\frac{t_0}{t}
+                 \frac{\det A(\rho t_0)}{\det A(\rho t)},&
+ W_\gamma&=W(\tau,\gamma p),\\
+ B_\gamma&=\sum_{i=1}^k B(\rho x_{\rho t_i}),&
+ W_\gamma^2&\le e^{-j_{\rho kT}(x_{\rho t_1})}.
+ \end{aligned}
+\end{equation}
+The last inequality follows from \eqref{polar} and \(J\ge0\).
+All formulas involving \(W\) are used on positive speed bands.
+
+\begin{proposition}\label{parametrix}
+For \(\lambda\in[e^j,e^{j+1}]\), \(\zeta=1+\ii y,\ |y|\le j\) and
+\(0\le k\le N\), the kernel of \(\Pi V_\zeta^k U T_h\) up to an operator
+of norm at most \(e^{-j}\) is \(h^{-d/2} S_{j,k}\), where
+\begin{equation}\label{kernel}
+ \begin{aligned}
+ S_{j,k}(\lambda,y,p,z)
+   &=\sum_\gamma e^{\ii\lambda\phi(\tau,\gamma p;z)}a_\gamma,\\
+ a_\gamma&=\Pi(p) W_\gamma\sum_{l=0}^{M_0}
+                      \lambda^{-l} f_l(\tau,\gamma p;z,\zeta).
+ \end{aligned}
+\end{equation}
+Here the fixed integer \(M_0\) is sufficiently large for the given
+\(K\) and test, and \(j\) is sufficiently large. For every fixed order
+\(M_0\) the amplitudes vanish outside the compact endpoint supports
+and \(|\rho-1|\le w\). For any fixed metric derivative order \(\alpha\)
+in the families of Lemma~\ref{derivatives} and \(a,b'\in\{0,1\}\),
+\begin{equation}\label{amplitudes}
+ |\partial_v^\alpha\partial_\lambda^a\partial_y^{b'}a_\gamma|
+                 \le e^{o_K(j)} W_\gamma e^{B_\gamma}.
+\end{equation}
+Here \(j,k\) are held fixed. For bounded curvature jets the loss in
+\eqref{amplitudes} is polynomial in \(1+j\). The construction of the
+formal sum permits several short lifts in \eqref{short}.
+\end{proposition}
+
+\begin{proof}
+\emph{Free transport.}
+Suppress the pole \(z\). The phase of \eqref{short} satisfies
+\(\partial_t\phi+(|d\phi|^2-1)/2=0\). With
+\(Z=(r/t)Y\) and \(\cD=\partial_t+\nabla_Z\) we have
+\[
+ \nabla Z=(\dd r\otimes\dd r+rS)/t\ge0,\qquad
+             \cD\log W=-\tfrac12\Div Z .
+\]
+Indeed the radial dilation contributes \(1/t\) to the divergence and
+the transverse contribution is \((r/t)\Delta r\).
+The slot argument of Lemma~\ref{derivatives} for \(Z\) in place of
+\(Y\) has a contractive homogeneous part. Start with \(\log W=0\)
+at \(t_0\) and use a slightly enlarged compact positive speed band.
+A parameter derivative falling on \(Z\) multiplies a lower parameter
+order of the transported quantity with at most one more spatial
+derivative. Induction as in that lemma bounds the jets of \(\log W\)
+by a polynomial in \(1+j\) and finitely many curvature seminorms on
+the region of depth at most \(C_K(1+j)\). First variations are linear
+in variation seminorms. These arguments work also with distance balls
+for rays from a compact set.
+
+At time \(t_0\) set \(f_0=\chi_0(z)\chi(r/t_0)\), \(f_l=0\) for \(l>0\).
+Conjugating \(\ii h\partial_t-(H_h-1)/2\) by \(e^{\ii\phi/h}\) gives
+\(\ii h(\cD+\Div Z/2)+(h^2/2)\Delta_g\).
+Consequently, between observations, solve successively
+\begin{equation}\label{transport}
+ \cD f_l=\tfrac{\ii}{2}W^{-1}\Delta_g(W f_{l-1}),\qquad f_{-1}=0 .
+\end{equation}
+The quotient on the right is
+\(\Delta f+2\langle\nabla\log W,\nabla f\rangle+
+(\Delta\log W+|\nabla\log W|^2)f\) for \(f=f_{l-1}\).
+In particular no inverse lower bound for the wave weight is needed.
+
+\emph{Action of an observation.}
+At time \(t_i\) impose
+\begin{equation}\label{jump}
+ f_l^+=e^{\zeta B(p,d\phi)} f_l^-+
+         \sum_{b'=1}^l W^{-1} L_{b'}(W f_{l-b'}^-).
+\end{equation}
+Here \(L_{b'}\) are local differential operators obtained as follows.
+In a chart write the output as \(x\), input as \(x+u'\). In the
+oscillatory integral for \(A_\zeta\) conjugated by the phase translate
+momentum by \(\int_0^1 d\phi(x+s u')\dd s\). The remaining phase is
+\(-u'\cdot\xi'\). For the translated amplitude \(C(x,u',\xi')\),
+including input function, chart cutoffs and densities, the coefficient
+of \(h^{b'}\) is
+\[
+  \left.\sum_{|\beta|=b'}\frac{(-\ii)^{b'}}{\beta!}
+     \partial_{u'}^\beta\partial_{\xi'}^\beta C\right|_{u'=\xi'=0}.
+\]
+This follows by Taylor expansion and Fourier inversion, or bilinear
+stationary phase \cite{HorI}. It uses at most \(2b'\) input derivatives.
+At order zero the square partition and exact identity term give the
+multiplier in \eqref{jump} before taking absolute values.
+For positive orders dividing by \(W\) after differentiation uses only
+logarithmic derivatives. Derivatives of the local symbol cost a polynomial
+in \(1+j\) times \(e^{B(p,d\phi)}\) at the critical point, with a fixed
+constant allowed since \(B\) is bounded.
+
+Use a diagonal neighborhood smaller than a fixed fraction of the
+initial distance from the pole on the occupied band. There the translated
+momentum support stays bounded and the phase derivatives are controlled
+on an enlarged band. The remainder at each order uses only finitely
+many amplitude and phase seminorms. Outside this neighborhood integrate
+by parts in the original momentum, gaining arbitrary powers of \(h\)
+since the base difference is bounded away from zero. Only compact
+charts occur in the nonidentity terms. These arguments also apply
+to the lifted chart operators on each sheet.
+
+\emph{Accumulation of derivatives.}
+For each jet along each ray divide its norm estimate by
+\(\exp(\sum_{t_i\ {\rm applied}}B(\rho x_{\rho t_i}))\).
+This normalizing number stays constant between jumps. At a jump the
+top term has modulus exactly the ratio of new to old normalizers.
+Free spatial transport is contractive. Every other source in
+\eqref{transport} or \eqref{jump} lowers, in lexicographic order, the
+expansion index, the total number of parameter and \(y\) derivatives,
+or the spatial order. For example, a parameter derivative on the
+transport direction may raise spatial order, but lowers parameter
+order. Derivatives of the Laplacian source use the preceding expansion
+index. At each lower index every needed fixed spatial order is
+available.
+
+Thus a bound at each stage is an initial bound plus an integral of
+lower-order bounds over \(O_K(1+j)\) time and a sum over \(O_K(1+j)\)
+jumps. The number of induction stages for a given jet is fixed because
+each decrease in a higher index requires only finitely many additional
+lower derivatives. The resulting bound is polynomial in \(1+j\) and
+finitely many curvature seminorms, rather than a product of such
+bounds at every jump. By \eqref{jets} its logarithm is \(o_K(j)\).
+The estimates also hold at zeros of the initial cutoff. Derivatives
+and transport preserve the closed speed support, with smooth extension
+by zero. A frequency derivative on the amplitude acts only on
+\(\lambda^{-l}\). This proves \eqref{amplitudes}.
+
+\emph{Descent and truncation.}
+For \(z\) in the compact input, the number of indices with
+\(d_g(z,\gamma p)\le C(1+\tau)\) is bounded by
+\(Ce^{C_{\rm geo}\tau}\), uniformly even for \(p\) arbitrarily high
+in a cusp. Count the separated points \(\gamma^{-1}z\) about one
+lift of \(p\) and use volume growth. This also covers the enlarged
+charts at jumps. The differential equation descends by local summation
+and the compact chart operators act on these sums. The formal solution
+has the required initial value \eqref{short}.
+
+At fixed order the residual in the free equation has two-endpoint
+\(L^2\) norm at most
+\[
+ h^{M_0+2-d/2}\exp\{C_{\rm geo}\tau+k\Binf+o_{M_0,K}(j)\}.
+\]
+Indeed the uncancelled term is the Laplacian of the last coefficient,
+the input is compact and the output has finite volume. At a jump,
+expansion of the \(l\)-th term through order \(M_0-l\) gives the
+same bound with one fewer power of \(h\). Here the remainder may
+use the crude bound \(W\le1\) and the maximum of the preceding scores.
+Each finite-time formal wave has bounded spatial support by completeness.
+Apply Duhamel on free intervals, dividing their errors by \(h\), and
+telescope through the exact later operators, using unitarity and
+\eqref{onejump}. The logarithm of the total norm error is at most
+\begin{equation}\label{truncation}
+ \left[-(M_0+1-d/2)+C_{\rm geo}K+
+              (2\Binf+1)K/T\right]j+o_{M_0,K}(j).
+\end{equation}
+The positive linear rates are independent of \(M_0\).
+Choose the bracket strictly below \(-1\). This proves the asserted
+operator error.
+\end{proof}
+
+\section{One exceptional set for compact perturbations}\label{sec:prob}
+
+Squaring \eqref{kernel} allows a gain only on pairs distinguishable by
+changes of the metric. We first average those pairs and retain a positive
+sum over the others. The estimate will be uniform in a whole frequency
+interval so that the frequencies themselves can depend on the metric.
+
+\subsection{A discrepancy and a countable family of tests}
+Let \(d_*\) denote reference distance and take \(0\le a\le1\) Lipschitz
+for \(d_*\), equal to one on \(K_{3/2}^*\) and supported in \(K_2^*\).
+For compact base traces \(A,A'\) put
+\[
+ d_c(A,A')=\max\left\{\max_{x\in A}a(x)d_*(x,A'),
+                       \max_{x\in A'}a(x)d_*(x,A)\right\},
+ \qquad r_j=e^{-j^{1/3}} .
+\]
+For a ray in \eqref{kernel} let \(A_\gamma\) be its entire projected
+base trace and write \(b_\gamma=W_\gamma e^{B_\gamma}\).
+Take continuous cutoffs \(0\le\psi,\chi_2\le1\), with \(\psi=1\) on
+\([0,15]\) and zero on \([20,\infty)\), and \(\chi_2=1\) for
+\(|\rho-1|\le7w/4\) and zero for \(|\rho-1|\ge2w\).
+Using the compact endpoint supports in \eqref{kernel}, define
+\begin{equation}\label{nearsum}
+ \cN_{j,k}(g)=1+\sup_{p,z}\sum_{\gamma,\gamma'}
+ \chi_2(\rho_\gamma)\chi_2(\rho_{\gamma'})
+ \psi\left(\frac{d_c(A_\gamma,A_{\gamma'})}{r_j}\right)
+ b_\gamma b_{\gamma'} .
+\end{equation}
+Speeds refer to the respective rays and terms off the bands are zero.
+
+Use all positive integers \(K,T\), nonnegative integer orders \(M_0\),
+rational \(0<w<1/8,\ 0<t_0<1\), fixed scaled speed cutoffs and a
+countable sequence of smooth compact spatial cutoffs equal to one on
+successive compact sets exhausting \(M\). Use a countable uniformly
+dense family of real compact smooth symbols on \(T^*M\), obtained by
+approximation on a compact exhaustion in charts. For each symbol
+take all sufficiently large choices of \(\Pi,\chi_0\) from the sequence.
+The formal coefficients make sense whether or not the chosen \(t_0\)
+is short enough for Lemma~\ref{factor}. The atlas and chart cutoffs
+are fixed independently of the metric.
+
+\begin{proposition}\label{average}
+There exist a Borel set \(\cE\) and a law as in \eqref{law} such that
+for every admissible \(g\notin\cE\), for every test in this list and all
+sufficiently large \(j\), simultaneously for \(0\le k\le N\),
+\begin{equation}\label{moment}
+ \sup_{\lambda\in[e^j,e^{j+1}],\ |y|\le j}
+ \|S_{j,k}(\lambda,y)\|_{L^2(\dd p_*\dd z_*)}^2
+                         \le e^{3j}\cN_{j,k}(g).
+\end{equation}
+Here endpoint volumes are those of \(g_*\). The exponent \(3\) is
+independent of \(K\).
+\end{proposition}
+
+\subsection{Measurability}
+
+Fix \(o\in M\). Work in the larger class \(\mathcal B\) of complete
+smooth positive metrics of finite volume, bounded strictly negative
+sectional curvature (allowing supremum zero), with
+\[
+ \forall s,a'\in\N_{>0}\ \exists C\in\N\quad
+ |\nabla^s\Rm_g(p)|\le C e^{d_g(o,p)/a'}\quad(p\in M).
+\]
+It contains all admissible metrics. This class is Borel. Test positivity,
+the curvature conditions and volume on a compact exhaustion by smooth
+domains. Completeness is equivalent to the intrinsic first-exit distances
+from \(o\) to their boundaries tending to infinity. Indeed completeness
+gives compact closed balls, and the exit condition places each bounded
+ball in a compact domain. These distances vary continuously by comparison
+on each domain. Distances between given points are Borel by taking the
+infimum over domains, and the jet inequalities can be tested on a
+countable dense set.
+
+For fixed \(j\) and a given complete metric choose a compact domain
+containing the endpoint supports at distance from its boundary exceeding
+the full tested length range with a margin. This persists under small
+changes on that domain. All contributing segments stay inside, and
+metric comparison puts their lifts, starting in fixed local lifts of the
+input, in bounded reference balls. Proper discontinuity leaves only
+finitely many indices locally. The joining segments depend smoothly
+on finite-dimensional variations and continuously in the smooth topology
+by absence of conjugate points and uniqueness. The same holds for the
+finite transport construction. Trace discrepancy is continuous under
+uniform convergence. Thus the integrals and compact suprema in
+\eqref{nearsum} and \eqref{moment} are Borel, independently of lift
+choices, which merely reindex the sums. Define \(\cE\subset\mathcal B\)
+by failure of \eqref{moment} for some test at infinitely many \(j\)
+and some allowed \(k\) at each such \(j\). No measurability assumption
+on the existence of a cusp presentation is needed.
+
+\subsection{A law independent of the tails}
+
+In \(K_2^*\) take an \(r_j/4\)-net of at most \(Cr_j^{-d}\) points.
+Around them take smooth bumps \(0\le\beta_{j,l}\le1\) equal to one on
+the reference ball of radius \(r_j\), supported in radius \(2r_j\),
+with \(C^s\) norms \(O_s(r_j^{-s})\). Start at \(j_0\) so all supports
+lie inside \(K_3^*\). Let \(\omega_{j,a',l}\) be independent real
+variables with the same smooth probability density compactly supported
+in \((-1,1)\). Set
+\begin{equation}\label{random}
+ f=\sum_{j\ge j_0}\sum_{a'=1}^j e^{-j^{2/3}-j/a'}
+                   \sum_l\omega_{j,a',l}\beta_{j,l},\qquad F=f g_* .
+\end{equation}
+The \(s\)-th seminorm of the \(j\)-th summand is bounded by
+\(C_s j\exp(-j^{2/3}+(d+s)j^{1/3})\). Summability gives continuity
+on the compact product cube of all coefficients in \([-1,1]\).
+Both laws thus have compact support.
+
+Fix either transformation in \eqref{law}, including translate and scale.
+If the image cube misses \(\mathcal B\) we are done. Otherwise select
+one member \(g^\dagger\in\mathcal B\) in it. The whole cube agrees with
+this member outside the perturbation compact set. On the cube membership
+in \(\mathcal B\) is equivalent to positivity and strict negativity of
+curvature on that compact set. Indeed compact changes preserve
+completeness and finite volume, and distances for two such metrics are
+comparable. Compact subfamilies of this open part have uniform comparison
+constants and bounded compact jets. The estimates of
+Lemma~\ref{derivatives} and Proposition~\ref{parametrix} there use
+distance balls about \(o\) in place of depth sets.
+
+For \(g^\dagger\) write \(L_s^\dagger\) as in \eqref{jets} using distance
+balls. Choose strictly increasing integers \(J_a\ge a^2\) such that
+\[
+ j\ge J_a\quad\Longrightarrow\quad
+       \max_{1\le s\le a}L_s^\dagger(aj)\le j/a^2 .
+\]
+For large \(j\) put
+\[
+ a_j=\max\{a:J_a\le j\},\qquad s_j=j^{2/3}+j/a_j,\qquad
+                         \delta_j=e^{-s_j}.
+\]
+Then \(a_j\to\infty\), \(a_j\le j\), \(s_j=o(j)\).
+For every fixed \(s,C\) we have \(L_s^\dagger(Cj)=o(s_j)\), since
+\(j/a_j^2\le s_j/a_j\). The same estimate holds uniformly on each
+compact subfamily just described. This choice selects a row already
+present in \eqref{random}. Only the choice of row depends on the
+translate, scale and tail. With fixed tails one may use just these
+selected rows for a law adapted to that background, and with bounded
+jets a single row of amplitude \(e^{-j^{2/3}}\) at each \(j\) suffices.
+
+\subsection{Separating phases by one coordinate}
+
+Condition on all variables except \((j,a_j,\cdot)\), called the row.
+For now assume its whole cube lies in a fixed compact subfamily of
+\(\mathcal B\). Let \(g^\circ\) be the metric obtained by setting this
+row to zero. For reference lengths in \([\tau/4,4\tau]\), varying the
+row changes each length, each position and velocity at equal time
+fractions, and each \(\log W_\gamma,B_\gamma\) by at most
+\begin{equation}\label{rowloss}
+                   \exp(-s_j+o(s_j))=o(r_j).
+\end{equation}
+Here and below the bounds are uniform over the indicated row cubes.
+Indeed all fixed seminorms of the metric variation on a straight line
+through the row are \(O(\delta_j e^{Cj^{1/3}})\). The linear variation
+bounds for \(r,Z,\log W\) on an enlarged fixed speed band lose
+\(\exp(o(s_j))\) by the polynomial estimates above. To control positions,
+differentiate \(\dot p(t)=Z(t,p(t))\) backwards from the fixed lifted
+endpoint at \(\tau\). The homogeneous backwards propagator has norm at
+most one since \(\nabla Z\ge0\). Its forcing is the variation of \(Z\)
+at a fixed point. Integration controls position, then the equation
+controls velocity down to \(t_0\). The initial short part uses bounded-time
+dependence. The extra sum for \(B_\gamma\) is polynomial in \(1+j\).
+This proves \eqref{rowloss} in metric distance. For the discrepancy
+only a fixed compact region needs reference comparison. A point in
+\(\supp a\) has uniformly bounded distance to the common endpoint of
+the two traces, so any nearest point relevant to its discrepancy stays
+in a fixed compact neighborhood. This gives the same \(o(r_j)\) error
+for \(d_c\), even when the actual tails differ from \(g_*\).
+
+Freeze the pairs with \(d_c\le10r_j\) at \(g^\circ\).
+All potentially active rays are in the enlarged reference length
+range by metric comparison. For every pair outside the frozen set,
+one reference trace contains a point in \(K_2^*\) at distance greater
+than \(10r_j\) from the other. Choose a net bump there before integrating
+over the row. Throughout the cube the first trace spends at least
+\(c_1r_j\) arclength on its plateau and the second misses its support,
+by \eqref{rowloss} and uniform comparison on the compact region.
+A one-sided interval suffices near an endpoint since the lengths are
+bounded below. For the corresponding coordinate \(v=\omega_{j,a_j,l}\)
+the variation of the metric is \(c\delta_j\beta_{j,l}g_*\) or
+\(2c\delta_j\beta_{j,l}g\), respectively. The derivative of each phase
+is its speed times its length derivative. Equation~\eqref{first} thus
+gives for the phase difference \(\Phi\)
+\begin{equation}\label{phasegap}
+                      |\partial_v\Phi|\ge c_2\delta_j r_j .
+\end{equation}
+All its higher fixed derivatives cost at most \(\exp(o_K(j))\).
+The coordinate may depend on the endpoints and pair. Choosing the
+first qualifying bump in a fixed order is measurable.
+
+\subsection{The conditional second moment}
+Let \(\cN^\circ\) be \eqref{nearsum} at \(g^\circ\) with the indicator
+of the frozen pairs in place of \(\psi\) and the indicators
+\(|\rho^\circ-1|\le3w/2\) in place of \(\chi_2\).
+These maxima are measurable since the indicator conditions are closed
+on the compact endpoint sets and the sums are locally finite.
+For every metric in the row cube we have
+\begin{equation}\label{freeze}
+ \sum_{\substack{\text{active frozen}\\\text{pairs at }p,z}}
+ b_\gamma b_{\gamma'}\le2\cN^\circ,\qquad
+                  \cN^\circ\le2\cN_{j,k}(g).
+\end{equation}
+Activity includes supports of differentiated amplitudes. For the first
+inequality every active speed is within the enlarged reference band.
+For the second, the reference indicators equal to one force the
+corresponding actual cutoffs to be one. The positive weights have
+logarithms differing by \(o(1)\) by \eqref{rowloss}.
+
+For \(D=I,\partial_\lambda,\partial_y,\partial_\lambda\partial_y\)
+at fixed \(\lambda,y,p,z\), and for any fixed \(A_0>0\), conditional
+expectation over the row satisfies
+\begin{equation}\label{second}
+ \E_j |D S_{j,k}|^2\le e^{o_K(j)}\cN^\circ+e^{-A_0j}.
+\end{equation}
+Expand the square. The frozen terms satisfy the first bound by
+\eqref{amplitudes} and \eqref{freeze}, since a frequency derivative
+adds at most a phase factor \(\ii\phi=O_K(1+j)\).
+On each remaining pair integrate \(q'\) times in the selected coordinate.
+Apart from factors of modulus \(\lambda^{-1}\), each integration applies
+\(a'\mapsto\partial_v(a'/\partial_v\Phi)\) to the amplitude including
+the smooth density. There are no boundary terms. Each step raises the
+denominator power by at most two. Using \eqref{amplitudes} and
+\eqref{phasegap}, the absolute integral for that pair is bounded by
+\[
+ \exp\{2k\Binf+o_{q',K}(j)\}
+        \lambda^{-q'}(c_2\delta_j r_j)^{-2q'} .
+\]
+The number of pairs is at most \(Ce^{2C_{\rm geo}\tau}\).
+The logarithm of the denominator loss is \(o(j)\) for each fixed
+\(q'\). Taking \(q'>A_0+2C_{\rm geo}K+2K\Binf/T+2\) proves
+\eqref{second}. No cutoff varying with the differentiated coordinate
+has been inserted to separate the pairs.
+
+For a Hilbert-valued function on an interval of length at least one,
+the squared supremum is bounded by twice the integral of the sum of
+the squared norms of the function and its derivative. Apply the
+fundamental theorem of calculus on a unit subinterval containing
+the point in question and average the starting point there.
+Use this inequality in both variables and integrate \eqref{second}
+over the compact endpoints and a rectangle of area \(O(je^j)\).
+The conditional expected squared supremum is at most
+\(e^{j+o_K(j)}\cN^\circ\). By \eqref{freeze} and Markov's inequality,
+failure of \eqref{moment} for a given \(k\) has conditional probability
+at most \(\exp(-2j+o_K(j))\). The sum over \(k\le N\) and \(j\) converges.
+
+\begin{proof}[Completion of the proof of Proposition~\ref{average}]
+In the image of the compact cube exhaust its relatively open part
+in \(\mathcal B\) by compact sets at distance at least \(1/a\) from
+the complement, using a compatible metric and \(a=1,2,\ldots\).
+If the complement is empty take the whole cube. The event that the
+entire selected row cube lies in one fixed such compact set is
+measurable by continuity and depends only on the other coordinates.
+Apply the conditional estimate on this event, then integrate.
+At every realization in \(\mathcal B\) the entire row cubes through
+it lie in one of these compact sets for all sufficiently large \(j\),
+because the row diameters tend uniformly to zero in the smooth topology.
+Borel--Cantelli, followed by countable union over the exhaustion and
+tests, proves \eqref{law} for the set already defined.
+The same set works for both transformations. The argument applies
+separately to each fixed translate and scale and takes no uncountable
+union of probability-zero events.
+\end{proof}
+
+\section{The weighted number of nearby traces}\label{sec:degree}
+
+Fix the actual admissible metric, the endpoint sets, \(K,T\) and an
+integer \(R>10\). Use the actual cusp depths of Section~\ref{sec:collars}
+and define
+\begin{equation}\label{deep}
+ J_{\rm deep}(\gamma)=
+  \int_0^{\rho_\gamma\tau}\one_{\{u(x_s)>R+5\}}J(x_s)\dd s,
+ \qquad \theta_\gamma=e^{-J_{\rm deep}(\gamma)/2}.
+\end{equation}
+Only rays in \(|\rho_\gamma-1|\le2w\) are used in this section.
+The shell calculation \eqref{shell} explains why one cannot count
+all nearby traces with unit weight.
+
+\begin{proposition}\label{degree}
+Uniformly in the endpoints and \(0\le k\le N\),
+\begin{equation}\label{weightdegree}
+ \sup_\gamma\sum_{\gamma':\,d_c(A_\gamma,A_{\gamma'})\le20r_j}
+                     \theta_{\gamma'}\le\exp(o_K(j)).
+\end{equation}
+The error may depend on \(R\) and the fixed test.
+\end{proposition}
+
+\begin{proof}
+\emph{Reading a tangent at a compact visit.}
+Fix the reference trace \(A=A_\gamma\) and a neighbor \(A'\).
+Parametrize both by unit arclength. Call the times of \(A'\) in
+\(K_1^*\) visits. Choose \(\ell>0\) so small that an interval of length
+\(\ell\) forwards or backwards from every visit fits in the segment
+and lies in \(K_{3/2}^*\). This is possible by the fixed lower length
+bound and the compact margin. Take \(\ell\) also much smaller than the
+injectivity scale on that region with a margin.
+
+Cut \(A\) into \(m'\le C_K(1+j)\) arcs of length at most \(\ell\).
+Sample \(m'+1\) equally spaced points of the chosen interval of \(A'\).
+Each has an associated \(A\)-point within actual distance \(Cr_j\),
+since \(a=1\) there. Two associated points lie on the same arc.
+The sampled chord has length at least \(\ell/m'\), so for large \(j\)
+the associated points are distinct. Both short chords minimize locally.
+The smooth short inverse exponential map followed by normalization
+shows that their initial directions agree up to \(O_K((1+j)r_j)\)
+in the unit bundle, allowing a sign for the order along \(A\).
+By bounded-time flow back to the visit, its direction is this close
+to a signed tangent of the complete extension of \(A\) at a parameter
+in \([-\ell,\operatorname{length}(A)+\ell]\).
+
+Choose the lift of that tangent near the actual lifted visit.
+Jacobi comparison bounds the lifted flow derivative by \(Ce^{C|t|}\).
+For
+\[
+                            b_j=c_3 j^{1/3}
+\]
+with \(c_3>0\) small, the next \(b_j\) units of the lifted path,
+or its remaining part, are within
+\(C_K(1+j)r_j e^{Cb_j}=o(1)\) of the resulting lifted geodesic.
+Round the parameter on this very geodesic to a fixed small mesh
+\(\kappa\). The error from this rounding stays at most \(\kappa\)
+in base distance throughout, because it is a time shift at unit speed.
+There are \(O_K(1+j)\) choices of sign and rounded parameter.
+No injectivity estimate along the interior of the followed path is used.
+
+\emph{Decomposing the visits.}
+The visit set is closed. If nonempty, start at its first time \(s\).
+Follow the path until the last visit in \([s,s+b_j]\) within the
+segment. If there are visits at or after \(s+b_j\), restart at the
+first such time. Otherwise finish. Between the followed intervals
+there are gaps without interior visits, possibly of length zero.
+Include the initial and final gaps. If there are no visits, take the
+whole segment as one gap. This convention covers isolated visits
+and intervals of zero length. Successive starts are separated by
+\(b_j\), so there are \(O_K(1+j/b_j)\) pieces.
+
+Record the piece types, their lengths rounded to mesh \(\kappa\), and
+the signed parameters for the followed intervals. Label each junction
+by a ball of a fixed finite small-ball cover of the compact visit
+and endpoint regions. The number of records is at most
+\begin{equation}\label{records}
+           (C_K(1+j))^{C_K(1+j/b_j)}=\exp(o_K(j)).
+\end{equation}
+Read a fixed realizable record successively upstairs, starting at the
+fixed lift of \(z\). Given a lifted junction ball, compact packing
+leaves boundedly many lifts of a specified rounded tangent near it.
+Its endpoint after the rounded length determines the next junction
+ball within the ball radius plus \(O(\kappa)+o(1)\). Again there are
+boundedly many lifts. At each restart use the actual junction ball,
+so the errors do not accumulate. On these pieces drop the deep
+weights, which are at most one.
+
+\emph{Summing the gaps.}
+Each positive gap lies in a single reference end, with endpoints in
+fixed compact sets. By Lemma~\ref{collar} its full expansion differs
+from its deep expansion by at most \(nb C_{R+5}\). For a recorded gap
+length \(l_i\), the sum over possible next lifted junction balls of
+the supremal deep weight is thus bounded by
+\(C_{R,\sigma}\exp(\sigma(l_i+2\kappa))\), by \eqref{excest}
+with the mesh allowance. This includes a final gap ending at a lift
+of \(p\). For a zero gap use compact packing. Both bounds can be
+used together if rounding allows both cases.
+
+Every complete choice of lifted junctions leaves boundedly many
+possible lifts of \(p\) in the final ball. Each determines at most
+one deck index by freeness, and one joining segment by uniqueness.
+We may therefore sum products of piecewise suprema of the nonnegative
+weights. In a realizable record the sum of the rounded gap lengths
+with their allowances is \(O_K(1+j)\). For fixed \(\sigma\) there are
+only \(o_K(j)\) constant costs in the logarithm. Including \eqref{records},
+the log bound is \(C_K\sigma j+o_{K,\sigma}(j)\), with \(C_K\)
+independent of \(\sigma\). Send \(\sigma\downarrow0\) after taking the
+upper exponential rate. This proves \eqref{weightdegree}.
+\end{proof}
+
+\subsection{Reduction to a positive sum over individual rays}\label{sec:positive}
+
+For \(q=1,2\) put
+\begin{equation}\label{positive}
+ \cP_q=1+\sup_{p,z}\sum_{|\rho_\gamma-1|\le2w}
+              W_\gamma^q e^{qB_\gamma}\theta_\gamma^{1-q}.
+\end{equation}
+We claim that a bound
+\begin{equation}\label{suffices}
+             \cP_q\le\exp(qkT\eta+o_K(j))
+\end{equation}
+implies \eqref{opgoal} for \(q=1\) at every metric, or for \(q=2\)
+off \(\cE\) for the tests of Proposition~\ref{average}.
+Indeed the absolute sum in \eqref{kernel} is at most
+\(e^{o_K(j)}\cP_1\) by \eqref{amplitudes}. Hilbert--Schmidt domination
+on the compact endpoints and the prefactor \(h^{-d/2}\) give
+\(C_*=d/2\) in the first case. In the second, use symmetry and
+\[
+ 2b_\gamma b_{\gamma'}\le
+ (b_\gamma^2/\theta_\gamma)\theta_{\gamma'}
+             +(b_{\gamma'}^2/\theta_{\gamma'})\theta_\gamma .
+\]
+Then \eqref{weightdegree} gives
+\begin{equation}\label{schur}
+                     \cN_{j,k}\le e^{o_K(j)}\cP_2 .
+\end{equation}
+By \eqref{moment} the same Hilbert--Schmidt argument gives
+\(C_*=(d+3)/2\). Comparing the two endpoint volumes costs a fixed
+factor. In each case take \(M_0\) sufficiently large for the given
+\(K\) in Proposition~\ref{parametrix}. The factor \(1/\theta_\gamma\)
+left by the squared estimate consumes just half the expansion in
+the deep part. The other half is available for summing excursions.
+
+\section{Entropy from compact observations}\label{sec:coding}
+
+Fix \(q=1\) for any admissible metric or \(q=2\) for an admissible
+metric off \(\cE\). The aim is to choose \(B\) so that \eqref{suffices}
+both holds and has a useful derivative in \eqref{observation}.
+If every unit of time outside a compact set carried a positive cost,
+the unobserved part of the state would enter that inequality. We charge
+only entries into the exterior, and assign score zero to the word
+which sees nothing else.
+
+\subsection{The cost of a prescribed orbit name}
+
+For fixed integer \(R>10\) take a smooth nonnegative partition of
+unity \((a_i)\) on \(X\) with finitely many letters. The exterior
+letter \(*\) is supported in \(u\ge R-1\) and all others in
+\(u\le R+1\). For each \(i\ne *\) require all tracks
+\[
+ \pi G^{\rho t}x,\qquad x\in\supp a_i,\quad 0\le t\le1,\quad
+                              |\rho-1|\le2w
+\]
+to lie pointwise within \(\beta_R\) of a single reference track.
+Choose \(\beta_R<1/20\) less than one twentieth of the minimum
+injectivity radius on the compact track region with a fixed margin.
+We construct such partitions and choose \(w\) below. Omit empty letters
+and put
+\[
+ J_i=\inf_{\substack{x\in\supp a_i\\|\rho-1|\le2w}}j_\rho(x)
+                    \quad(i\ne *),\qquad J_*=0.
+\]
+A string \(\mathbf i=(i_0,\ldots,i_{kT-1})\) is compatible with a ray if
+\(a_{i_s}(x_{\rho(t_1+s)})>0\) at every sample. Let \(r_*\) count its
+maximal nonempty exterior runs. Denote by \(j_{\rm ext}\) the integral
+of \(J\) over the arclength intervals of the ray corresponding to exterior
+letters.
+
+\begin{lemma}\label{name}
+For a compatible ray in the speed band,
+\begin{equation}\label{pay}
+ W_\gamma^q\theta_\gamma^{1-q}
+ \le C_T\exp\left(-\frac q2\sum_s J_{i_s}\right)e^{-j_{\rm ext}/2}.
+\end{equation}
+For every \(\eps>0\) there exists \(P_R=C(1+R)+C_\eps\ge0\)
+such that for each fixed string and pair of endpoints
+\begin{equation}\label{run}
+ \sum_{\gamma\ {\rm compatible}}e^{-j_{\rm ext}/2}
+                      \le C'\exp(\eps kT+P_R r_*).
+\end{equation}
+The cost \(P_R\) is independent of \(T\), the fineness and number of
+letters, and the compact endpoint sets. The prefactor \(C'\) can depend
+on all fixed data.
+\end{lemma}
+
+\begin{proof}
+On each nonexterior interval \(u\le R+3\) by the unit Lipschitz bound
+and \(\rho<2\). The deep integral before observations costs at most
+\(nb(1+2w)t_1\). Thus
+\(J_{\rm deep}\le nb(1+2w)t_1+j_{\rm ext}\), while the observed
+expansion is at least \(\sum J_{i_s}+j_{\rm ext}\).
+Inserting both inequalities into \eqref{waveweight} and \eqref{deep}
+gives \eqref{pay}.
+
+During consecutive nonexterior letters, once the first reference
+start is lifted the lift of that track follows uniquely by continuity
+in the compact tube. At each junction the next lifted reference start
+must be within \(2\beta_R\) of the preceding lifted reference end.
+There is at most one such lift. Likewise the final ball contains at
+most one lift of a prescribed terminal point. Thus there is no
+multiplicative cost per nonexterior letter.
+
+During an exterior run of length \(l\) between compact stretches,
+the depth at each sample is at least \(R-1\), and the distance to the
+next sample is less than two. The whole run stays inside one lifted
+cusp and has length at most \(2l\). Its endpoints lie in the preceding
+lifted end ball and a translate of the next reference start ball at
+depths at most \(R+4\). By Proposition~\ref{exc} the sum over possible
+next reference lifts of the supremal half weights is bounded by
+\[
+             C_\sigma e^{C(R+4)+2\sigma l}
+                        \le \exp(P_R+\eps l)
+\]
+on choosing \(2\sigma\le\eps\). The ball radii have a fixed upper
+bound. This gives the stated uniformity of \(P_R\).
+
+At time \(t_1\) the ray is in the ball of radius \(2t_1\) about the
+fixed lifted \(z\). Cover that ball by a bounded number of unit balls
+for fixed \(T\). For an initial nonexterior stretch use compact packing
+to count first reference lifts. For an initial or final exterior run,
+replace the missing junction by one of these initial balls or by
+the terminal point. The resulting additional height bound depends
+only on the compact data and \(T\), and enters \(C'\) at most twice.
+This includes the wholly exterior string. At \(k=0\) use bounded-time
+packing. Summing the product of the successive suprema as in
+Proposition~\ref{degree} proves \eqref{run}.
+\end{proof}
+
+\subsection{A score with compact support}
+
+For a length-\(T\) word \(w'=(i_0,\ldots,i_{T-1})\), let \(c(w')\)
+count internal transitions from a nonexterior letter to \(*\).
+Choose \(p_{w'}>0\) satisfying
+\[
+                    p_{*^T}=1,\qquad \sum_{w'}p_{w'}\le2 .
+\]
+On \(|\rho-1|\le2w\) define
+\begin{equation}\label{score}
+ \begin{aligned}
+ s_{w'}&=\frac q2\sum_{v=0}^{T-1}J_{i_v}-P_R c(w')+\log p_{w'},\\
+ a_{w'}(x,\rho)&=\prod_{v=0}^{T-1}a_{i_v}(G^{\rho v}x),\\
+ qB_0(\rho x)&=\sum_{w'}a_{w'}(x,\rho)s_{w'} .
+ \end{aligned}
+\end{equation}
+Use the same expression with a smooth radial cutoff equal to one on
+the band and supported in a slightly larger positive band. This gives
+\(B_0\in C_c^\infty(T^*M)\). Indeed \(s_{*^T}=0\), and every other
+term requires a visit to a fixed compact set within a bounded time.
+Completeness makes the resulting base support compact.
+
+Choose a test \(B\) in the countable family with
+\(\|B-B_0\|_\infty\le\delta\). Jensen's inequality gives
+\(e^{qB(\rho x)}\le e^{q\delta}\sum_{w'}a_{w'}(x,\rho)e^{s_{w'}}\).
+Expand the product over the \(k\) observations. In each concatenated
+string the Jacobian terms cancel those of \eqref{pay}. Drop the
+partition product, bounded by one, after enforcing compatibility.
+There are at most \(k+\sum c(w')\) runs, since every run starts at
+a block boundary or an internal transition. Applying \eqref{run},
+then summing the block weights, gives
+\begin{equation}\label{blocksum}
+ \cP_q\le 1+C'' e^{k(q\delta+\eps T+P_R)}
+                       \left(\sum_{w'}p_{w'}\right)^k .
+\end{equation}
+This includes \(k=0\) by adjustment of \(C''\). Hence \eqref{suffices}
+holds with
+\begin{equation}\label{eta}
+                     qT\eta=q\delta+\eps T+P_R+\log 2 .
+\end{equation}
+We can choose \(\Pi,\chi_0\) and a sufficiently small rational \(t_0\)
+after choosing \(B\). All changed constants are fixed as \(j\to\infty\)
+and their contributions vanish in \eqref{observation}.
+
+Apply Proposition~\ref{strip}, then let \(\delta\downarrow0\) at
+fixed \(T\). Write \(\alpha_{w'}=\int a_{w'}(x,1)\dd\nu\).
+Using invariance in \eqref{score} and \(\mu=m\nu\) gives
+\begin{equation}\label{entropyprice}
+ m\left(\frac{qT}{2}\sum_i J_i\int a_i\dd\nu
+      -P_R\sum_{w'}\alpha_{w'}c(w')
+      +\sum_{w'}\alpha_{w'}\log p_{w'}\right)
+                    \le\eps T+P_R+\log 2 .
+\end{equation}
+Take positive probability vectors tending to \(\alpha\) and use their
+entries off \(*^T\), keeping \(p_{*^T}=1\). The last sum tends to
+\(\sum_{w'\ne *^T}\alpha_{w'}\log\alpha_{w'}\ge-H(\alpha)\),
+where \(H\) is Shannon entropy with \(0\log0=0\). This sign is crucial
+when the mass of the exterior word is large.
+
+\subsection{Removal of the cutoff}
+
+Choose a finite Borel partition \(\mathcal A\) with exterior atom
+\(u>R'\), where \(|R'-R|<1/4\) and the boundary is \(\nu\)-null.
+On the remaining compact set choose small balls with null boundaries
+and take successive differences. By continuity, the closures can
+be taken to have track diameter less than \(\beta_R/4\) for one
+unit of time and oscillation of \(j_1\) less than \(\eps\).
+Enlarge them to open neighborhoods in \(u<R+1\) with the required
+track margins and oscillation at most \(2\eps\). Enlarge the exterior
+atom inside \(u>R-1\). Choose rational \(w>0\) sufficiently small
+to preserve the tubes and to have
+\(|j_\rho-j_1|\le2wnb\le\eps\) on the band.
+
+For fixed \(T\) approximate the letters of \(\mathcal A\) by a smooth
+partition subordinate to these opens. Choose disjoint compact subsets
+of the atom interiors covering all but arbitrarily small \(\nu\)-mass.
+Remove from each open the compact subsets belonging to the other
+atoms before taking a smooth partition of unity. The letters are
+then deterministic on the chosen subsets, and the exterior letter
+is one sufficiently far out. By invariance and the union bound the
+law \(\alpha\) tends to the \(T\)-name law of \(\mathcal A\).
+Its entropy converges by continuity on this fixed finite simplex.
+Uniformly in the approximation,
+\[
+ \sum_i J_i\int a_i\dd\nu
+                \ge D_\nu-3\eps-nb\,\nu\{u\ge R-1\}.
+\]
+Also \(\sum\alpha_{w'}c(w')\le T\nu\{R-3\le u\le R+3\}\), since a
+transition to the exterior starts in that slab. Divide
+\eqref{entropyprice} by \(mT\), pass to the deterministic law, then
+let \(T\to\infty\) for the fixed partition. Its entropy rate is at
+most \(h_\nu(G^1)\), and \((P_R+\log2)/(mT)\to0\). We obtain
+\begin{equation}\label{slab}
+ \frac q2\bigl(D_\nu-3\eps-nb\,\nu\{u\ge R-1\}\bigr)
+ \le h_\nu(G^1)+P_R\,\nu\{R-3\le u\le R+3\}+\eps/m .
+\end{equation}
+
+The slab probabilities are summable over integral \(R\) by bounded
+overlap. Along a sequence tending to infinity their product with
+\(R\) tends to zero, since otherwise the harmonic series would give
+a divergent lower bound. Keep \(\eps\) fixed while taking this sequence
+and use \(P_R=C(1+R)+C_\eps\). Finally let \(\eps\downarrow0\) at
+fixed \(m>0\). This proves \(h_\nu(G^1)\ge qD_\nu/2\).
+Together with the upper bound and \eqref{intJ}, the choices \(q=1,2\)
+prove Theorem~\ref{main}. No moment of cusp depth was needed.
+
+For example, when the metric has constant curvature \(-1\) throughout
+\(M\), the Jacobi tensor is \(A(s)=(\sinh s)I\), so \(U=I\) and
+\(D_\nu=d-1\). In this case the universal conclusion reads
+\[
+             h_{\rm KS}(\mu)\ge m\,\frac{d-1}{2},\qquad
+             h_\nu(G^1)\ge\frac{d-1}{2}\quad\text{for every }m>0 .
+\]
+The second bound stays positive even for arbitrarily small surviving
+mass. Full entropy at this particular metric would require additional
+information unless the metric is known to lie outside \(\cE\).
+
+\clearpage
+\section{What a deficit at a fixed metric would require}\label{sec:deficit}
+
+What would have to happen to the oscillatory kernel if a particular
+metric admitted a limit of less than full entropy? We can answer
+this question without assuming a pointwise cancellation estimate. Use that metric as
+its own reference, with the collars and tests above. Define
+\[
+ \mathfrak A_j(\lambda)=
+ \max\left\{1,\max_{0\le k\le N}\sup_{|y|\le j}
+ \frac{\|S_{j,k}(\lambda,y)\|_{L^2(\dd p_*\dd z_*)}^2}
+      {\cN_{j,k}(g)}\right\}.
+\]
+
+\begin{proposition}\label{deficit}
+Suppose a sequence realizing \(\mu\) in \eqref{spec} has
+\(\Delta=m(D_\nu-h_\nu(G^1))>0\).
+For every \(0<\xi<\Delta\) one can fix the symbol, block length,
+band and cutoffs in the countable test family so that for every
+sufficiently large integer \(K\) and every fixed sufficiently large
+order \(M_0\) for that \(K\), along the realizing frequencies,
+\begin{equation}\label{necessary}
+      \liminf_{h\to0}\frac1j\log\mathfrak A_j(h^{-1})
+                            \ge K(\Delta-\xi)-d .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Take \(q=2\). Everything from \eqref{pay} through \eqref{eta} is
+deterministic. We can choose the tests so that
+\begin{equation}\label{targetgap}
+              T^{-1}\int B\dd\mu-\eta\ge(\Delta-\xi)/2 .
+\end{equation}
+Indeed, using \eqref{score} with the approximation error, the left
+side is at least
+\[
+ m\left(\frac12\sum_i J_i\int a_i\dd\nu-
+ \frac{P_R}{2T}\sum\alpha_{w'}c(w')-
+ \frac{H(\alpha)}{2T}\right)-\frac{m\delta}{T}-\eta-o(1)
+\]
+as the positive word prices tend to the prescribed values.
+First choose \(\eps\) small, then \(R\) on the summable-slab
+subsequence. Choose \(T\) large for the resulting partition, then
+smooth and approximate sufficiently closely. As in the proof of
+\eqref{slab}, the attainable lower limit is at least
+\(m(D_\nu-h_\nu(G^1))/2=\Delta/2\). The factor \(1/2\) multiplies both
+terms because \eqref{score} specifies \(2B_0\). This gives \eqref{targetgap}
+without using \eqref{moment}.
+
+At fixed \(K,M_0\) let the lower limit in \eqref{necessary} be \(a_0\).
+If \(a_0\) is infinite there is nothing to prove. Otherwise pass to a
+subsequence attaining it. Equations
+\eqref{schur} and \eqref{blocksum} give
+\(\cN_{j,k}\le\exp(2kT\eta+o_K(j))\).
+By \eqref{kernel} and Hilbert--Schmidt domination, \eqref{opgoal}
+holds on this subsequence with \(C_*=(d+a_0)/2\). The fixed-\(K\)
+conclusion of Proposition~\ref{strip} gives
+\((\Delta-\xi)/2\le(d+a_0)/(2K)\), as asserted.
+\end{proof}
+
+By \eqref{amplitudes} and \eqref{nearsum}, the part of the expanded
+square with \(d_c\le10r_j\) contributes at most
+\(e^{o_K(j)}\cN_{j,k}\) even with absolute values. Thus exponential
+excess in \eqref{necessary} must involve pairs separated on the
+compact part. Averaging in a coordinate need not control the value
+at its center. For example
+\(Z(v)=L^{-1/2}\sum_{s=1}^L e^{2\pi\ii sv}\) satisfies
+\(\int_0^1|Z(v)|^2\dd v=1\) but \(|Z(0)|^2=L\).
+This observation describes a limitation of the inference from the
+average and gives no geometric counterexample.
+
+\clearpage
+\section{Examples at the boundaries of the theorem}\label{sec:examples}
+
+\subsection{Escape within the spectral hypothesis}
+In an exact real hyperbolic cusp \(dr^2+e^{-2r}g_F\), use the unit
+constant transverse mode on the compact flat section. Writing the
+radial factor as \(e^{nr/2}v(r)\) makes the squared norm
+\(\int |v|^2\dd r\) and conjugates the negative Laplacian to
+\(-\partial_r^2+n^2/4\), by direct differentiation of the density
+\(e^{-nr}\). Take \(\chi\in C_c^\infty((0,1))\) of unit norm,
+\(L=\log(1/h)\), \(W_h=L^2\), \(p_h=\sqrt{1-h^2n^2/4}\) and
+\[
+ v_h(r)=W_h^{-1/2}\chi((r-R_h)/W_h)e^{\ii p_h r/h},
+                      \qquad R_h\longrightarrow\infty .
+\]
+The constant energy term cancels, leaving residual norm at most
+\[
+     2hp_h\|\chi'\|_2/W_h+h^2\|\chi''\|_2/W_h^2=o(h/L).
+\]
+Undo the conjugation and extend by zero. The resulting unit vectors
+\(w_h\) have zero vague limit. Given any sequence in \eqref{spec}
+with limit \(\mu\), choose \(R_h\) large enough that its \(L^2\) tail
+there tends to zero. For \(0<a<1\) the vector
+\(\sqrt a\,u_h+\sqrt{1-a}\,w_h\) then has norm tending to one by
+Cauchy--Schwarz. After normalization it still obeys \eqref{spec},
+and compact tests give \(a\mu\), since their compact input and output
+supports miss \(w_h\) eventually. This scales any nonzero limit and
+uses the freedom to form quasimodes. It does not construct escaping
+exact eigenfunctions.
+
+\subsection{A zero-entropy limit at logarithmic width}
+Logarithmic quasimodes concentrating on hyperbolic orbits and totally
+geodesic submanifolds have been studied in \cite{EN,ES}.
+The following local construction gives the boundary needed here.
+
+\begin{proposition}\label{scar}
+On a once-punctured hyperbolic torus there exist normalized smooth
+compactly supported states with residual of order \(h/\log(1/h)\)
+whose semiclassical probability is oriented arclength on a simple
+closed geodesic. Thus the universal half bound fails for the class
+obtained by replacing little-oh with big-oh in \eqref{spec}.
+\end{proposition}
+\begin{proof}
+The calculation works in an embedded hyperbolic tube in any dimension.
+Use Fermi coordinates about a simple closed geodesic of length \(\ell\),
+with longitudinal arclength \(s\), normal radius \(r>0\) and angle
+\(\omega\in S^{n-1}\). The metric and density are
+\[
+ dr^2+\cosh^2r\dd s^2+\sinh^2r\,g_{S^{n-1}},\qquad
+ D(r)=\cosh r\,\sinh^{n-1}r .
+\]
+A possible normal holonomy preserves radial functions. In dimension
+two use both sides of the geodesic. Let \(h=\ell/(2\pi k)\) for integers
+\(k\to\infty\), \(0<\alpha<\beta<1/2\), and
+\(0\ne\chi\in C_c^\infty((\alpha,\beta))\). Set
+\[
+ \phi=s+\log\cosh r,\quad a(r)=(\sinh r)^{-n/2},\quad
+ u_h=c_h e^{\ii\phi/h}a(r)\chi(\log r/\log h).
+\]
+The phase factor is single-valued. Support in \(h^\beta<r<h^\alpha\)
+allows smooth extension by zero. As \(Da^2=\coth r\), substitution
+\(z=\log r/\log h\) and \(r\coth r\to1\) give
+\[
+ |c_h|^{-2}=\ell\,\vol(S^{n-1})\, L(\|\chi\|_2^2+o(1)),
+                    \qquad L=\log(1/h).
+\]
+With \(t=\tanh r\) we have \(t'=1-t^2\), \(D'/D=t+(n-1)/t\)
+and \(a'/a=-n/(2t)\). Hence
+\begin{equation}\label{tubeident}
+ |d\phi|^2=1,\quad
+ 2t a'+(t'+tD'/D)a=0,\quad
+ \frac{\Delta a}{a}=\frac{n(4-n)}{4t^2}-n .
+\end{equation}
+The first two identities cancel the eikonal and uncut transport terms.
+The remaining first-order term has norm
+\((2h/L)(\|\chi'\|_2/\|\chi\|_2+o(1))\) by \(t/r\to1\) and the same
+substitution. The first two radial derivatives of the cutoff are
+bounded by \(C/(Lr)\) and \(C/(Lr^2)\) on its supporting annulus.
+Using \eqref{tubeident}, the second-order terms after normalization
+cost \(O(h^{2-2\beta})=o(h/L)\). Thus the ratio of the residual to
+\(h/L\) has a finite strictly positive limit.
+
+Base mass collapses onto the geodesic uniformly in \(s\).
+The longitudinal momentum \(-\ii h\partial_s\) is exactly one on
+these functions. The radial phase derivative tends uniformly to zero,
+and differentiating the amplitude and cutoff costs \(O(h^{1-\beta})\)
+in semiclassical norm. Angular derivatives vanish. Equivalently the
+unit energy condition and longitudinal momentum one on the limiting
+orbit force the oriented tangent covector. The limit is the uniform
+oriented orbit probability, of entropy zero and \(D_\nu=n\).
+\end{proof}
+
+This proves sharpness of the order of the width in the stated sense.
+It leaves open optimality of the half coefficient at a prescribed metric.
+
+\subsection{Pinching does not control the curvature derivatives}
+On a hyperbolic surface cusp replace the warping factor by
+\[
+ f(r)=e^{-r}\bigl(1+\epsilon\eta(r)e^{-4r}\sin(e^{2r})\bigr)
+\]
+in \(dr^2+f(r)^2\dd\theta^2\), where \(\eta\) vanishes near the base
+and equals one far out. The factor in parentheses differs from one by \(O(\epsilon)\)
+in \(C^2\). For small positive \(\epsilon\) the cusp is complete with finite
+area, \(f'<0\) and \(-2<-f''/f<-1/2\), and attaches smoothly to the
+unchanged compact part. To see the higher-order behavior, write
+\(b_0=e^{-4r}\sin(e^{2r})\) on the tail. Then
+\[
+ b_0''-2b_0'=24e^{-4r}\sin(e^{2r})-16e^{-2r}\cos(e^{2r})
+                                  -4\sin(e^{2r}).
+\]
+Thus the curvature \(\mathcal K=-1-\epsilon(b_0''-2b_0')/(1+\epsilon b_0)\)
+satisfies
+\[
+ \mathcal K=-1+4\epsilon\sin(e^{2r})+O(\epsilon e^{-2r}),\qquad
+ \mathcal K'=8\epsilon e^{2r}\cos(e^{2r})+O(\epsilon).
+\]
+Radial lines are asymptotic and normal to the levels, so depth differs
+from \(r\) by a constant. Along \(e^{2r}=2\pi k\) the first curvature
+derivative already violates \eqref{jets}. This example separates the
+hypotheses. It gives no failure of the entropy inequality for that
+metric. Without control of the jets the losses in \eqref{tubebound},
+\eqref{amplitudes} and \eqref{rowloss} need not be subexponential
+by the estimates proved here. Finite volume alone also does not supply
+the group estimate used in Lemma~\ref{count}.
+
+\section*{Scope of the finite checks}
+The companion script uses integer and rational arithmetic. It tests
+slope comparison and polar reciprocity for layered Jacobi systems,
+the lattice count in \eqref{shell}, and a Heisenberg example of
+polynomial product growth. It enumerates finite visit sets, checks
+\eqref{firstlast} and its first variation on noncommuting matrices,
+and tests the weighted inequality before \eqref{schur} on finite graphs.
+Finite word models check the two expansion powers, run costs, the
+exterior price and the retained-mass factor. Other tests cover
+\eqref{tubeident}, cusp conjugation, sample truncation and integration
+margins, and the normalization in \eqref{necessary}. The uniform
+geometric and operator estimates, the exceptional-set construction
+and the entropy limits are analytic arguments beyond these finite checks.
+
+\section*{Author contributions and use of AI}
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begingroup
+\small
+\begin{thebibliography}{PW2}
+\raggedright
+\setlength{\itemsep}{3pt}
+\setlength{\parskip}{0pt}
+\bibitem[A]{An} N.~Anantharaman,
+\doi{10.4007/annals.2008.168.435}{Entropy and the localization of eigenfunctions},
+\emph{Ann. of Math.} (2) \textbf{168} (2008), no.~2, 435--475.
+
+\bibitem[AKN]{AKN} N.~Anantharaman, H.~Koch and S.~Nonnenmacher,
+\doi{10.1007/978-90-481-2810-5_1}{Entropy of eigenfunctions},
+in \emph{New Trends in Mathematical Physics}, V.~Sidoravicius (ed.),
+Springer, Dordrecht, 2009, 1--22.
+
+\bibitem[AN]{AN} N.~Anantharaman and S.~Nonnenmacher,
+\doi{10.5802/aif.2340}{Half-delocalization of eigenfunctions for the Laplacian on an Anosov manifold},
+\emph{Ann. Inst. Fourier (Grenoble)} \textbf{57} (2007), no.~7, 2465--2523.
+
+\bibitem[BGS]{BGS} W.~Ballmann, M.~Gromov and V.~Schroeder,
+\doi{10.1007/978-1-4684-9159-3}{\emph{Manifolds of Nonpositive Curvature}},
+Progress in Mathematics \textbf{61}, Birkh\"auser, Boston, 1985.
+
+\bibitem[B]{Bass} H.~Bass,
+\doi{10.1112/plms/s3-25.4.603}{The degree of polynomial growth of finitely generated nilpotent groups},
+\emph{Proc. London Math. Soc.} (3) \textbf{25} (1972), no.~4, 603--614.
+
+\bibitem[EN]{EN} S.~Eswarathasan and S.~Nonnenmacher,
+\doi{10.5802/aif.3137}{Strong scarring of logarithmic quasimodes},
+\emph{Ann. Inst. Fourier (Grenoble)} \textbf{67} (2017), no.~6, 2307--2347.
+
+\bibitem[ES]{ES} S.~Eswarathasan and L.~Silberman,
+\doi{10.1088/1361-6544/aa92e3}{Scarring of quasimodes on hyperbolic manifolds},
+\emph{Nonlinearity} \textbf{31} (2018), no.~1, 1--29.
+
+\bibitem[H1]{HorI} L.~H\"ormander,
+\doi{10.1007/978-3-642-61497-2}{\emph{The Analysis of Linear Partial Differential Operators I.
+Distribution Theory and Fourier Analysis}}, Classics in Mathematics,
+Springer, Berlin, 2003.
+
+\bibitem[H4]{HorIV} L.~H\"ormander,
+\doi{10.1007/978-3-642-00136-9}{\emph{The Analysis of Linear Partial Differential Operators IV.
+Fourier Integral Operators}}, Classics in Mathematics, Springer, Berlin, 2009.
+
+\bibitem[HSY]{HSY} B.~R.~Hunt, T.~Sauer and J.~A.~Yorke,
+\doi{10.1090/S0273-0979-1992-00328-2}{Prevalence: a translation-invariant ``almost every'' on infinite-dimensional spaces},
+\emph{Bull. Amer. Math. Soc.} (N.S.) \textbf{27} (1992), no.~2, 217--238.
+
+\bibitem[P]{Pat} G.~P.~Paternain,
+\doi{10.1007/978-1-4612-1600-1}{\emph{Geodesic Flows}},
+Progress in Mathematics \textbf{180}, Birkh\"auser, Boston, 1999.
+
+\bibitem[PW1]{PW1} Q.~Peng and P.~Wu,
+\emph{The half-Ruelle entropy bound on closed Anosov manifolds},
+Zenodo (2026), \doi{10.5281/zenodo.25690664}{doi:10.5281/zenodo.25690664}.
+
+\bibitem[PW2]{PW2} Q.~Peng and P.~Wu,
+\emph{Full Ruelle entropy and prevalent quantum unique ergodicity in negative curvature},
+Zenodo (2026), \doi{10.5281/zenodo.25721601}{doi:10.5281/zenodo.25721601}.
+
+\bibitem[RV]{RV} F.~Riquelme and A.~Velozo,
+\doi{10.1017/etds.2017.40}{Escape of mass and entropy for geodesic flows},
+\emph{Ergodic Theory Dynam. Systems} \textbf{39} (2019), no.~2, 446--473.
+
+\bibitem[Ri1]{Ri} G.~Rivi\`ere,
+\doi{10.1215/00127094-2010-056}{Entropy of semiclassical measures in dimension 2},
+\emph{Duke Math. J.} \textbf{155} (2010), no.~2, 271--335.
+
+\bibitem[Ri2]{RiNP} G.~Rivi\`ere,
+\doi{10.1007/s00023-010-0055-2}{Entropy of semiclassical measures for nonpositively curved surfaces},
+\emph{Ann. Henri Poincar\'e} \textbf{11} (2010), no.~6, 1085--1116.
+
+\bibitem[Ru]{Ru} D.~Ruelle,
+\doi{10.1007/BF02584795}{An inequality for the entropy of differentiable maps},
+\emph{Bol. Soc. Brasil. Mat.} \textbf{9} (1978), no.~1, 83--87.
+
+\bibitem[W]{Wal} P.~Walters,
+\doi{10.1007/978-1-4612-5775-2}{\emph{An Introduction to Ergodic Theory}},
+Graduate Texts in Mathematics \textbf{79}, Springer, New York, 1982.
+
+\bibitem[Z]{Zw} M.~Zworski,
+\doi{10.1090/gsm/138}{\emph{Semiclassical Analysis}},
+Graduate Studies in Mathematics \textbf{138}, American Mathematical Society,
+Providence, RI, 2012.
+\end{thebibliography}
+\endgroup
+\end{document}
